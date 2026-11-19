@@ -95,7 +95,7 @@ function AppShell() {
       </main>
 
       {showFooter && <Footer />}
-      {!isAuthRoute && !isQuizTopicActive && <SpaceGuideChat />}
+      {location.pathname === '/' && <SpaceGuideChat />}
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
