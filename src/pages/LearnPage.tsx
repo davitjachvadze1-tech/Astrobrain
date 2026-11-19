@@ -197,7 +197,9 @@ export function LearnPage() {
         // Non-JSON response (e.g. gateway timeout)
       }
       if (!res.ok || !json.audioBase64) {
-        throw new Error(json.error || 'გახმოვანების გენერაცია ვერ მოხერხდა.');
+        throw new Error(
+          json.error || `გახმოვანების გენერაცია ვერ მოხერხდა (HTTP ${res.status}).`
+        );
       }
 
       const binaryStr = window.atob(json.audioBase64);

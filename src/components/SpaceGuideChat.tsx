@@ -87,12 +87,13 @@ export function SpaceGuideChat() {
       });
 
       if (!response.ok) {
-        let errMessage = 'კოსმოსის გიდთან დაკავშირება ვერ მოხერხდა.';
+        let errMessage = `კოსმოსის გიდთან დაკავშირება ვერ მოხერხდა (HTTP ${response.status}).`;
         try {
-          const errData = (await response.json()) as { error?: string };
+          const rawErr = await response.text();
+          const errData = JSON.parse(rawErr) as { error?: string };
           if (errData.error) errMessage = errData.error;
         } catch {
-          // ignore
+          // Non-JSON response (e.g. serverless gateway error)
         }
         throw new Error(errMessage);
       }

@@ -7,7 +7,7 @@ import {
   handleChatRequest,
   handleSpaceNewsRequest,
   handleTtsRequest,
-} from './api/_gemini';
+} from './api/_gemini.js';
 
 dotenv.config();
 

@@ -27,16 +27,21 @@ function sendJson(res: NodeRes, statusCode: number, payload: unknown): void {
 }
 
 async function readJsonBody(req: NodeReq): Promise<Record<string, unknown>> {
-  if (req.body && typeof req.body === 'object') {
-    return req.body as Record<string, unknown>;
-  }
-  if (typeof req.body === 'string') {
-    try {
-      const parsed = JSON.parse(req.body) as unknown;
+  try {
+    const preParsed = req.body;
+    if (Buffer.isBuffer(preParsed)) {
+      const parsed = JSON.parse(preParsed.toString('utf8')) as unknown;
       return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
-    } catch {
-      return {};
     }
+    if (preParsed && typeof preParsed === 'object') {
+      return preParsed as Record<string, unknown>;
+    }
+    if (typeof preParsed === 'string') {
+      const parsed = JSON.parse(preParsed) as unknown;
+      return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
+    }
+  } catch {
+    return {};
   }
   return new Promise((resolve) => {
     const chunks: Buffer[] = [];
@@ -267,7 +272,7 @@ export async function handleChatRequest(req: NodeReq, res: NodeRes): Promise<voi
       if (!sentAnyChunk) {
         controller.abort();
       }
-    }, 15000);
+    }, 8500);
 
     try {
       const stream = await attempt.client.models.generateContentStream({
@@ -343,7 +348,9 @@ export async function handleChatRequest(req: NodeReq, res: NodeRes): Promise<voi
   const errMsg = lastError?.message ?? '';
   const errStatus = lastError?.status;
 
-  let userMessage = 'პასუხის მიღება ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.';
+  let userMessage = errStatus
+    ? `პასუხის მიღება ვერ მოხერხდა (კოდი: ${errStatus}). გთხოვთ, სცადოთ მოგვიანებით.`
+    : 'პასუხის მიღება ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.';
   if (isAuthError(errStatus, errMsg)) {
     userMessage =
       'კოსმოსის გიდის API გასაღები არასწორია ან შეზღუდულია. გთხოვთ, შეამოწმოთ GEMINI_API_KEY გარემოს ცვლადებში.';
@@ -402,6 +409,14 @@ export async function handleTtsRequest(req: NodeReq, res: NodeRes): Promise<void
     {
       client: ttsBetaAi,
       apiVersion: 'v1beta',
+      model: 'gemini-3.8-flash-lite-tts',
+      voiceName: 'Zephyr',
+      useMetadata: true,
+      style: 'Warm, gentle, friendly female narrator speaking sweetly and clearly in Georgian for children',
+    },
+    {
+      client: ttsBetaAi,
+      apiVersion: 'v1beta',
       model: 'gemini-3.8-flash-tts',
       voiceName: 'Zephyr',
       useMetadata: true,
@@ -413,20 +428,12 @@ export async function handleTtsRequest(req: NodeReq, res: NodeRes): Promise<void
       apiVersion: 'v1beta',
       model: 'gemini-3.8-flash-lite-tts',
       voiceName: 'Zephyr',
-      useMetadata: true,
-      style: 'Warm, gentle, friendly female narrator speaking sweetly and clearly in Georgian for children',
-    },
-    {
-      client: ttsBetaAi,
-      apiVersion: 'v1beta',
-      model: 'gemini-3.8-flash-tts',
-      voiceName: 'Zephyr',
       useMetadata: false,
     },
     {
       client: ttsBetaAi,
       apiVersion: 'v1beta',
-      model: 'gemini-3.8-flash-lite-tts',
+      model: 'gemini-3.8-flash-tts',
       voiceName: 'Zephyr',
       useMetadata: false,
     },
@@ -522,7 +529,9 @@ export async function handleTtsRequest(req: NodeReq, res: NodeRes): Promise<void
   }
 
   sendJson(res, 502, {
-    error: 'ხმოვანი გახმოვანების გენერაცია ვერ მოხერხდა.',
+    error: errStatus
+      ? `ხმოვანი გახმოვანების გენერაცია ვერ მოხერხდა (კოდი: ${errStatus}).`
+      : 'ხმოვანი გახმოვანების გენერაცია ვერ მოხერხდა.',
   });
 }
 
