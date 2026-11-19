@@ -189,11 +189,13 @@ export function LearnPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topicId: activeTopic.id, text }),
       });
-      const json = (await res.json()) as {
-        audioBase64?: string;
-        mimeType?: string;
-        error?: string;
-      };
+      const rawBody = await res.text();
+      let json: { audioBase64?: string; mimeType?: string; error?: string } = {};
+      try {
+        json = JSON.parse(rawBody) as typeof json;
+      } catch {
+        // Non-JSON response (e.g. gateway timeout)
+      }
       if (!res.ok || !json.audioBase64) {
         throw new Error(json.error || 'გახმოვანების გენერაცია ვერ მოხერხდა.');
       }
