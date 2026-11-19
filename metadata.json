@@ -1,0 +1,8 @@
+{
+  "name": "Astrobrain · VR ასტრონომიის პლატფორმა",
+  "description": "Astrobrain · ინტერაქტიული VR ასტრონომიის სასწავლო პლატფორმა მოსწავლეებისთვის",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

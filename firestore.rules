@@ -1,0 +1,472 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'davitjachvadze1@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/user_roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isTeacherOrAdmin() {
+      return isAdmin() || (
+        isSignedIn()
+        && exists(/databases/$(database)/documents/user_roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/user_roles/$(request.auth.uid)).data.role == 'teacher'
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserRole(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'role', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'role', 'createdAt'])
+        && data.userId is string
+        && data.userId == expectedUid
+        && data.userId.size() <= 128
+        && data.role in ['student', 'teacher', 'admin']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserProgress(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'displayName', 'xp', 'level', 'completedCount', 'perfectQuiz', 'vrAttempted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'xp', 'level', 'completedCount', 'perfectQuiz', 'vrAttempted', 'streakDays', 'lastDailyDate', 'classroomCode', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && data.userId == expectedUid
+        && data.userId.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.xp is int
+        && data.xp >= 0
+        && data.xp <= 5000
+        && data.level is int
+        && data.level >= 1
+        && data.level <= 51
+        && data.xp >= (data.level - 1) * 100
+        && data.xp < data.level * 100
+        && data.completedCount is int
+        && data.completedCount >= 0
+        && data.completedCount <= 10
+        && data.perfectQuiz is bool
+        && data.vrAttempted is bool
+        && (!('streakDays' in data) || (data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650))
+        && (!('lastDailyDate' in data) || (data.lastDailyDate is string && data.lastDailyDate.size() <= 16))
+        && (!('classroomCode' in data) || (data.classroomCode is string && data.classroomCode.size() <= 12 && data.classroomCode.matches('^$|^[A-Z0-9]{4,12}$')))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuizId(quizId) {
+      return quizId in [
+        'quiz-solar-system',
+        'quiz-exoplanets',
+        'quiz-galaxies',
+        'quiz-black-holes',
+        'quiz-stars',
+        'quiz-space-exploration',
+        'quiz-moon',
+        'quiz-mars',
+        'quiz-asteroids-comets',
+        'quiz-nebulae'
+      ];
+    }
+
+    function isValidTopicId(topicId) {
+      return topicId in [
+        'solar-system',
+        'exoplanets',
+        'galaxies',
+        'black-holes',
+        'stars',
+        'space-exploration',
+        'moon',
+        'mars',
+        'asteroids-comets',
+        'nebulae'
+      ];
+    }
+
+    function isValidCompletedQuiz(data) {
+      return data.keys().hasAll(['userId', 'quizId', 'topicId', 'score', 'maxScore', 'completedAt'])
+        && data.keys().hasOnly(['userId', 'quizId', 'topicId', 'score', 'maxScore', 'completedAt'])
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userId.size() <= 128
+        && data.quizId is string
+        && data.quizId.size() <= 64
+        && isValidQuizId(data.quizId)
+        && data.topicId is string
+        && data.topicId.size() <= 64
+        && isValidTopicId(data.topicId)
+        && data.quizId == ('quiz-' + data.topicId)
+        && data.score is int
+        && data.score >= 0
+        && data.score <= 5
+        && data.maxScore == 5
+        && data.completedAt is timestamp;
+    }
+
+    function isValidAchievementId(achievementId) {
+      return achievementId in [
+        'first-step',
+        'student',
+        'expert',
+        'xp-collector',
+        'space-explorer',
+        'galaxy-champion',
+        'level-5',
+        'level-10',
+        'perfect',
+        'vr-traveler'
+      ];
+    }
+
+    function isValidUserAchievement(data) {
+      return data.keys().hasAll(['userId', 'achievementId', 'earnedAt'])
+        && data.keys().hasOnly(['userId', 'achievementId', 'earnedAt'])
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userId.size() <= 128
+        && data.achievementId is string
+        && data.achievementId.size() <= 64
+        && isValidAchievementId(data.achievementId)
+        && data.earnedAt is timestamp;
+    }
+
+    function meetsAchievementCriteria(achievementId, progress) {
+      return (achievementId == 'first-step' && progress.completedCount >= 1)
+        || (achievementId == 'student' && progress.completedCount >= 5)
+        || (achievementId == 'expert' && progress.completedCount >= 10)
+        || (achievementId == 'xp-collector' && progress.xp >= 100)
+        || (achievementId == 'space-explorer' && progress.xp >= 500)
+        || (achievementId == 'galaxy-champion' && progress.xp >= 1000)
+        || (achievementId == 'level-5' && progress.level >= 5)
+        || (achievementId == 'level-10' && progress.level >= 10)
+        || (achievementId == 'perfect' && progress.perfectQuiz == true)
+        || (achievementId == 'vr-traveler' && progress.vrAttempted == true);
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll(['displayName', 'xp', 'level', 'updatedAt'])
+        && data.keys().hasOnly(['displayName', 'xp', 'level', 'updatedAt'])
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.xp is int
+        && data.xp >= 0
+        && data.xp <= 5000
+        && data.level is int
+        && data.level >= 1
+        && data.level <= 51
+        && data.xp >= (data.level - 1) * 100
+        && data.xp < data.level * 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClassroom(data, expectedCode) {
+      return data.keys().hasAll(['code', 'name', 'teacherId', 'teacherName', 'createdAt'])
+        && data.keys().hasOnly(['code', 'name', 'teacherId', 'teacherName', 'createdAt'])
+        && data.code is string
+        && data.code == expectedCode
+        && data.code.size() >= 4
+        && data.code.size() <= 12
+        && data.code.matches('^[A-Z0-9]{4,12}$')
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.teacherId is string
+        && data.teacherId == request.auth.uid
+        && data.teacherId.size() <= 128
+        && data.teacherName is string
+        && data.teacherName.size() >= 1
+        && data.teacherName.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidClassroomAssignment(data, expectedClassCode) {
+      return data.keys().hasAll(['classCode', 'teacherId', 'title', 'question', 'options', 'correctIndex', 'xpReward', 'isPublished', 'createdAt'])
+        && data.keys().hasOnly(['classCode', 'teacherId', 'title', 'question', 'options', 'correctIndex', 'xpReward', 'isPublished', 'createdAt'])
+        && data.classCode is string
+        && data.classCode == expectedClassCode
+        && data.classCode.size() >= 4
+        && data.classCode.size() <= 12
+        && data.teacherId is string
+        && data.teacherId == request.auth.uid
+        && data.teacherId.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 100
+        && data.question is string
+        && data.question.size() >= 1
+        && data.question.size() <= 300
+        && data.options is list
+        && data.options.size() == 4
+        && data.options[0] is string && data.options[0].size() >= 1 && data.options[0].size() <= 140
+        && data.options[1] is string && data.options[1].size() >= 1 && data.options[1].size() <= 140
+        && data.options[2] is string && data.options[2].size() >= 1 && data.options[2].size() <= 140
+        && data.options[3] is string && data.options[3].size() >= 1 && data.options[3].size() <= 140
+        && data.correctIndex is int
+        && data.correctIndex >= 0
+        && data.correctIndex <= 3
+        && data.xpReward is int
+        && data.xpReward >= 10
+        && data.xpReward <= 50
+        && data.isPublished is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidClassroomSubmission(data) {
+      return data.keys().hasAll(['userId', 'displayName', 'classCode', 'assignmentId', 'teacherId', 'isCorrect', 'completedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'classCode', 'assignmentId', 'teacherId', 'isCorrect', 'completedAt'])
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userId.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.classCode is string
+        && data.classCode.size() >= 4
+        && data.classCode.size() <= 12
+        && data.classCode.matches('^[A-Z0-9]{4,12}$')
+        && data.assignmentId is string
+        && data.assignmentId.size() >= 1
+        && data.assignmentId.size() <= 64
+        && isValidId(data.assignmentId)
+        && data.teacherId is string
+        && data.teacherId.size() >= 1
+        && data.teacherId.size() <= 128
+        && data.isCorrect is bool
+        && data.completedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. User Roles: Public signup allows only student or teacher; admin updates only by admin
+    match /user_roles/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserRole(incoming(), userId)
+        && incoming().role in ['student', 'teacher']
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(userId)
+        && isAdmin()
+        && isValidUserRole(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // 2. User Progress: Owner or Teacher/Admin can read; only owner can create/update/reset
+    match /user_progress/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isTeacherOrAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || isTeacherOrAdmin());
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming(), userId)
+        && incoming().xp == 0
+        && incoming().level == 1
+        && incoming().completedCount == 0
+        && incoming().perfectQuiz == false
+        && incoming().vrAttempted == false
+        && (!('streakDays' in incoming()) || incoming().streakDays == 0)
+        && (!('lastDailyDate' in incoming()) || incoming().lastDailyDate == '')
+        && (!('classroomCode' in incoming()) || incoming().classroomCode == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action A: Earn XP / quiz / VR / daily streak progress (max +500 XP per single operation)
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['xp', 'level', 'completedCount', 'perfectQuiz', 'vrAttempted', 'streakDays', 'lastDailyDate', 'updatedAt'])
+            && incoming().xp >= existing().xp
+            && (incoming().xp - existing().xp) <= 500
+            && incoming().completedCount >= existing().completedCount
+            && (incoming().completedCount - existing().completedCount) <= 1
+          )
+          // Action B: Reset Progress
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['xp', 'level', 'completedCount', 'perfectQuiz', 'vrAttempted', 'streakDays', 'lastDailyDate', 'updatedAt'])
+            && incoming().xp == 0
+            && incoming().level == 1
+            && incoming().completedCount == 0
+            && incoming().perfectQuiz == false
+            && incoming().vrAttempted == false
+            && (!('streakDays' in incoming()) || incoming().streakDays == 0)
+            && (!('lastDailyDate' in incoming()) || incoming().lastDailyDate == '')
+          )
+          // Action C: Join or leave classroom
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['classroomCode', 'updatedAt'])
+            && (
+              incoming().classroomCode == ''
+              || exists(/databases/$(database)/documents/classrooms/$(incoming().classroomCode))
+            )
+          )
+        );
+      allow delete: if false;
+    }
+
+    // 3. Completed Quizzes: Keyed as {userId}_{quizId}; immutable once created, deletable by owner on reset
+    match /completed_quizzes/{recordId} {
+      allow get: if isValidId(recordId) && isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(recordId)
+        && isSignedIn()
+        && isValidCompletedQuiz(incoming())
+        && recordId == (request.auth.uid + '_' + incoming().quizId)
+        && incoming().completedAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(recordId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // 4. Public Achievement Catalog: Read-only for everyone, writable only by admin
+    match /achievements/{achievementId} {
+      allow get, list: if true;
+      allow write: if isAdmin();
+    }
+
+    // 5. User Achievements: Keyed as {userId}_{achievementId}; server-rule verified against user_progress
+    match /user_achievements/{recordId} {
+      allow get: if isValidId(recordId) && isSignedIn() && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(recordId)
+        && isSignedIn()
+        && isValidUserAchievement(incoming())
+        && recordId == (request.auth.uid + '_' + incoming().achievementId)
+        && incoming().earnedAt == request.time
+        && existsAfter(/databases/$(database)/documents/user_progress/$(request.auth.uid))
+        && meetsAchievementCriteria(
+          incoming().achievementId,
+          getAfter(/databases/$(database)/documents/user_progress/$(request.auth.uid)).data
+        );
+      allow update: if false;
+      allow delete: if isValidId(recordId) && isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // 6. Leaderboard: Safe public projection without email, userId field, or private quiz history
+    match /leaderboard/{entryId} {
+      allow get, list: if true;
+      allow create: if isValidId(entryId)
+        && isOwner(entryId)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().xp == 0
+        && incoming().level == 1
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(entryId)
+        && isOwner(entryId)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'xp', 'level', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(entryId) && isOwner(entryId);
+    }
+
+    // 7. Classrooms: Teacher-owned classrooms identified by alphanumeric code
+    match /classrooms/{classCode} {
+      allow get: if isValidId(classCode) && isSignedIn();
+      allow list: if isSignedIn() && (existing().teacherId == request.auth.uid || isAdmin());
+      allow create: if isValidId(classCode)
+        && isTeacherOrAdmin()
+        && isValidClassroom(incoming(), classCode)
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(classCode)
+        && (isAdmin() || (isTeacherOrAdmin() && existing().teacherId == request.auth.uid))
+        && isValidClassroom(incoming(), classCode)
+        && incoming().code == existing().code
+        && incoming().teacherId == existing().teacherId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(classCode) && ((isTeacherOrAdmin() && existing().teacherId == request.auth.uid) || isAdmin());
+
+      // 8. Classroom Assignments subcollection (Master Gate checks parent classroom)
+      match /assignments/{assignmentId} {
+        allow get: if isValidId(classCode)
+          && isValidId(assignmentId)
+          && isSignedIn()
+          && (
+            get(/databases/$(database)/documents/classrooms/$(classCode)).data.teacherId == request.auth.uid
+            || get(/databases/$(database)/documents/user_progress/$(request.auth.uid)).data.classroomCode == classCode
+            || isAdmin()
+          );
+        allow list: if isSignedIn()
+          && (
+            existing().teacherId == request.auth.uid
+            || (existing().isPublished == true && existing().classCode == classCode)
+            || isAdmin()
+          );
+        allow create: if isValidId(classCode)
+          && isValidId(assignmentId)
+          && isTeacherOrAdmin()
+          && exists(/databases/$(database)/documents/classrooms/$(classCode))
+          && get(/databases/$(database)/documents/classrooms/$(classCode)).data.teacherId == request.auth.uid
+          && isValidClassroomAssignment(incoming(), classCode)
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(classCode)
+          && isValidId(assignmentId)
+          && isTeacherOrAdmin()
+          && exists(/databases/$(database)/documents/classrooms/$(classCode))
+          && get(/databases/$(database)/documents/classrooms/$(classCode)).data.teacherId == request.auth.uid
+          && isValidClassroomAssignment(incoming(), classCode)
+          && incoming().classCode == existing().classCode
+          && incoming().teacherId == existing().teacherId
+          && incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(classCode)
+          && isValidId(assignmentId)
+          && ((isTeacherOrAdmin() && existing().teacherId == request.auth.uid) || isAdmin());
+      }
+    }
+
+    // 9. Classroom Submissions: Keyed as {userId}_{assignmentId}; immutable once created
+    match /classroom_submissions/{recordId} {
+      allow get: if isValidId(recordId) && isSignedIn() && (existing().userId == request.auth.uid || existing().teacherId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().userId == request.auth.uid || existing().teacherId == request.auth.uid || isAdmin());
+      allow create: if isValidId(recordId)
+        && isSignedIn()
+        && isValidClassroomSubmission(incoming())
+        && recordId == (request.auth.uid + '_' + incoming().assignmentId)
+        && incoming().completedAt == request.time
+        && exists(/databases/$(database)/documents/classrooms/$(incoming().classCode)/assignments/$(incoming().assignmentId))
+        && get(/databases/$(database)/documents/classrooms/$(incoming().classCode)/assignments/$(incoming().assignmentId)).data.teacherId == incoming().teacherId;
+      allow update: if false;
+      allow delete: if isValidId(recordId) && isSignedIn() && (existing().userId == request.auth.uid || existing().teacherId == request.auth.uid || isAdmin());
+    }
+  }
+}

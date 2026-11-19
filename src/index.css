@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050816;
+  --bg-secondary: #0A1022;
+  --bg-card: #0D152B;
+  --accent-blue: #3478F6;
+  --accent-purple: #8957F5;
+  --text-primary: #F5F7FF;
+  --text-secondary: #A4AEC4;
+  --border-subtle: rgba(100, 130, 255, 0.18);
+  --border-hover: rgba(52, 120, 246, 0.48);
+  --surface-glass: rgba(10, 16, 34, 0.86);
+  --radius-card: 12px;
+  --shadow-card: 0 12px 36px rgba(2, 6, 23, 0.56);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  p, span, a, button, input, textarea, select, label, td, th {
+    letter-spacing: 0;
+  }
+}
+
+.astro-surface {
+  background-color: rgba(13, 21, 43, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 1px 0 rgba(245, 247, 255, 0.06), var(--shadow-card);
+}
+
+.astro-surface-secondary {
+  background-color: rgba(10, 16, 34, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: inset 0 1px 0 rgba(245, 247, 255, 0.05);
+}
+
+.astro-card-hover {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.astro-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 255, 0.1),
+    0 16px 40px rgba(52, 120, 246, 0.14),
+    var(--shadow-card);
+}
+
+.starfield-bg {
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(52, 120, 246, 0.07), transparent 42%),
+    radial-gradient(circle at 82% 24%, rgba(137, 87, 245, 0.06), transparent 38%),
+    radial-gradient(1px 1px at 14% 22%, rgba(245, 247, 255, 0.24), transparent),
+    radial-gradient(1px 1px at 38% 12%, rgba(245, 247, 255, 0.18), transparent),
+    radial-gradient(1.2px 1.2px at 67% 34%, rgba(245, 247, 255, 0.22), transparent),
+    radial-gradient(1px 1px at 84% 18%, rgba(245, 247, 255, 0.16), transparent),
+    radial-gradient(1px 1px at 26% 64%, rgba(245, 247, 255, 0.15), transparent),
+    radial-gradient(1.2px 1.2px at 54% 78%, rgba(245, 247, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 78% 72%, rgba(245, 247, 255, 0.16), transparent),
+    radial-gradient(1px 1px at 92% 54%, rgba(245, 247, 255, 0.18), transparent);
+}
+
+@keyframes astroOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astroStarTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.astro-orbit-spin {
+  animation: astroOrbitSpin 48s linear infinite;
+}
+
+.astro-orbit-spin-reverse {
+  animation: astroOrbitSpin 64s linear infinite reverse;
+}
+
+.astro-twinkle-a {
+  animation: astroStarTwinkle 4.5s ease-in-out infinite;
+}
+
+.astro-twinkle-b {
+  animation: astroStarTwinkle 6.2s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .astro-card-hover,
+  .astro-card-hover:hover,
+  .astro-orbit-spin,
+  .astro-orbit-spin-reverse,
+  .astro-twinkle-a,
+  .astro-twinkle-b,
+  img {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

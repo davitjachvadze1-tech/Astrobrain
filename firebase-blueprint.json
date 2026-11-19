@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Tracks a learner's XP, level, quiz completion count, streak, classroom membership, and milestone flags.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "completedCount": { "type": "integer" },
+        "perfectQuiz": { "type": "boolean" },
+        "vrAttempted": { "type": "boolean" },
+        "streakDays": { "type": "integer" },
+        "lastDailyDate": { "type": "string", "maxLength": 16 },
+        "classroomCode": { "type": "string", "maxLength": 12, "pattern": "^$|^[A-Z0-9]{4,12}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "xp", "level", "completedCount", "perfectQuiz", "vrAttempted", "createdAt", "updatedAt"]
+    },
+    "CompletedQuiz": {
+      "title": "CompletedQuiz",
+      "description": "Immutable completion record for a single quiz per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^quiz-[a-z0-9\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "score": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "topicId", "score", "maxScore", "completedAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "Protected role assignment for a user (student, teacher, admin).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "createdAt"]
+    },
+    "AchievementCatalog": {
+      "title": "AchievementCatalog",
+      "description": "Public catalog definition for astronomy platform achievements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "xpReward": { "type": "integer" },
+        "requirementType": { "type": "string", "enum": ["quizzes", "xp", "level", "perfect", "vr"] },
+        "requirementValue": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "icon", "xpReward", "requirementType", "requirementValue", "createdAt"]
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Verified record of an achievement earned by a user once.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "achievementId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "earnedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "achievementId", "earnedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable leaderboard projection containing only displayName, xp, level, and updatedAt.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "xp", "level", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Teacher-owned classroom with a join code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]{4,12}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "teacherId", "teacherName", "createdAt"]
+    },
+    "ClassroomAssignment": {
+      "title": "ClassroomAssignment",
+      "description": "Custom teacher-created astronomy challenge question for a classroom.",
+      "type": "object",
+      "properties": {
+        "classCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]{4,12}$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "xpReward": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classCode", "teacherId", "title", "question", "options", "correctIndex", "xpReward", "isPublished", "createdAt"]
+    },
+    "ClassroomSubmission": {
+      "title": "ClassroomSubmission",
+      "description": "Immutable student submission record for a teacher assignment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "classCode": { "type": "string", "minLength": 4, "maxLength": 12, "pattern": "^[A-Z0-9]{4,12}$" },
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isCorrect": { "type": "boolean" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "classCode", "assignmentId", "teacherId", "isCorrect", "completedAt"]
+    }
+  },
+  "firestore": {
+    "/user_progress/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Private and teacher-accessible learning progress for each user."
+    },
+    "/completed_quizzes/{recordId}": {
+      "schema": { "$ref": "#/entities/CompletedQuiz" },
+      "description": "Unique quiz completion records keyed by {userId}_{quizId}."
+    },
+    "/user_roles/{userId}": {
+      "schema": { "$ref": "#/entities/UserRole" },
+      "description": "User role documents; public registration restricts role to student or teacher."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementCatalog" },
+      "description": "Read-only public achievement catalog."
+    },
+    "/user_achievements/{recordId}": {
+      "schema": { "$ref": "#/entities/UserAchievement" },
+      "description": "Earned achievements per user keyed by {userId}_{achievementId}."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public safe leaderboard summary without emails, user IDs in fields, or quiz details."
+    },
+    "/classrooms/{classCode}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher-managed classroom definitions keyed by alphanumeric join code."
+    },
+    "/classrooms/{classCode}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/ClassroomAssignment" },
+      "description": "Custom astronomy assignments and quiz prompts created by the classroom teacher."
+    },
+    "/classroom_submissions/{recordId}": {
+      "schema": { "$ref": "#/entities/ClassroomSubmission" },
+      "description": "Student assignment completion records keyed by {userId}_{assignmentId}."
+    }
+  }
+}
