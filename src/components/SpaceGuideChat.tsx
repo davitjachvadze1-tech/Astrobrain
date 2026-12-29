@@ -183,13 +183,9 @@ export function SpaceGuideChat() {
             onClick={() => setOpen(true)}
             title="Astrobrain · კოსმოსის გიდი"
             aria-label="გახსენი Astrobrain კოსმოსის გიდი"
-            className="group relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#0A1022]/95 backdrop-blur-md hover:bg-[#0F1733] text-white flex items-center justify-center border border-[rgba(120,160,255,0.38)] hover:border-[#3478F6] shadow-[0_10px_28px_rgba(3,6,20,0.65)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+            className="group relative w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-brand hover:bg-brand-dark text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-1 rounded-full bg-gradient-to-br from-[#3478F6] to-[#5B4CE0] opacity-95 group-hover:opacity-100 transition-opacity"
-            />
-            <Brain className="w-5 h-5 sm:w-6 sm:h-6 text-white relative z-10" aria-hidden="true" />
+            <Brain className="w-7 h-7" aria-hidden="true" />
           </motion.button>
         ) : (
           <motion.section
@@ -199,19 +195,19 @@ export function SpaceGuideChat() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.2, ease: ASTRO_EASE }}
-            className="w-[calc(100vw-2rem)] sm:w-[340px] h-[430px] max-h-[70vh] bg-[#0A1022]/95 backdrop-blur-md border border-[rgba(120,160,255,0.28)] rounded-3xl shadow-[0_18px_48px_rgba(3,6,20,0.78)] flex flex-col overflow-hidden origin-bottom-right"
+            className="w-[calc(100vw-2rem)] sm:w-[390px] h-[540px] max-h-[76vh] bg-bg shadow-2xl border border-line rounded-3xl flex flex-col overflow-hidden origin-bottom-right"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#0E1630] border-b border-[rgba(120,160,255,0.16)]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-line">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#3478F6] to-[#5B4CE0] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-brand flex items-center justify-center shrink-0">
                   <Brain className="w-4 h-4 text-white" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#F5F7FF] leading-tight truncate">
+                  <p className="text-sm font-semibold text-ink leading-tight truncate">
                     Astrobrain
                   </p>
-                  <p className="text-[11px] text-[#A4AEC4] leading-tight truncate">
+                  <p className="text-xs text-mute leading-tight truncate">
                     კოსმოსის გიდი
                   </p>
                 </div>
@@ -224,7 +220,7 @@ export function SpaceGuideChat() {
                     disabled={sending}
                     title="საუბრის თავიდან დაწყება"
                     aria-label="საუბრის თავიდან დაწყება"
-                    className="w-10 h-10 inline-flex items-center justify-center rounded-full text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-white/10 disabled:opacity-50 transition-colors cursor-pointer"
+                    className="w-10 h-10 inline-flex items-center justify-center rounded-full text-mute hover:text-ink hover:bg-raise disabled:opacity-50 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -233,7 +229,7 @@ export function SpaceGuideChat() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="ჩატის დახურვა"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-full text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-white/10 transition-colors cursor-pointer"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-full text-mute hover:text-ink hover:bg-raise transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -252,15 +248,15 @@ export function SpaceGuideChat() {
                     transition={{ duration: 0.16, ease: ASTRO_EASE }}
                     className={cn('flex flex-col', isUser ? 'items-end' : 'items-start')}
                   >
-                    <span className="text-[11px] text-[#A4AEC4] mb-1 px-1.5">
+                    <span className="text-xs text-mute mb-1 px-1.5">
                       {isUser ? 'შენ' : 'Astrobrain'}
                     </span>
                     <div
                       className={cn(
-                        'max-w-[88%] px-3.5 py-2 text-[13px] leading-relaxed whitespace-pre-wrap',
+                        'max-w-[88%] px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap',
                         isUser
-                          ? 'rounded-2xl rounded-br-sm bg-[#3478F6] text-white'
-                          : 'rounded-2xl rounded-bl-sm bg-[#111B38] border border-[rgba(120,160,255,0.18)] text-[#F5F7FF]'
+                          ? 'rounded-2xl rounded-br-sm bg-brand text-white'
+                          : 'rounded-2xl rounded-bl-sm bg-card text-ink'
                       )}
                     >
                       {msg.content || (sending ? 'ფიქრობს...' : '')}
@@ -271,14 +267,14 @@ export function SpaceGuideChat() {
 
               {showStarterChips && (
                 <div className="pt-1 space-y-1.5">
-                  <p className="text-[11px] text-[#A4AEC4] px-1">სცადე შეკითხვები:</p>
+                  <p className="text-xs text-mute px-1">სცადე შეკითხვები:</p>
                   <div className="flex flex-wrap gap-1.5">
                     {SUGGESTED_QUESTIONS.map((question) => (
                       <button
                         key={question}
                         type="button"
                         onClick={() => void handleSend(question)}
-                        className="text-left text-xs px-3 py-1.5 rounded-full bg-[#111B38] hover:bg-[#3478F6]/20 border border-[rgba(120,160,255,0.2)] hover:border-[#3478F6]/60 text-[#CBD5E1] hover:text-[#F5F7FF] transition-colors cursor-pointer"
+                        className="text-left text-xs px-4 py-2.5 rounded-full bg-card hover:bg-raise text-ink hover:text-ink transition-colors cursor-pointer"
                       >
                         {question}
                       </button>
@@ -288,13 +284,13 @@ export function SpaceGuideChat() {
               )}
 
               {error && (
-                <div className="rounded-2xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-red-200 flex items-center justify-between gap-2.5">
+                <div className="rounded-2xl bg-red-500/10 border border-red-500/30 px-3.5 py-2.5 text-xs text-bad flex items-center justify-between gap-2.5">
                   <span>{error}</span>
                   {lastFailedPrompt && (
                     <button
                       type="button"
                       onClick={() => void handleSend(lastFailedPrompt)}
-                      className="px-3 py-1.5 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-white font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-red-500/20 hover:bg-red-500/30 text-bad font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                     >
                       ხელახლა ცდა
                     </button>
@@ -304,8 +300,8 @@ export function SpaceGuideChat() {
             </div>
 
             {/* Rounded Pill Composer */}
-            <div className="p-3 bg-[#080E20] border-t border-[rgba(120,160,255,0.16)]">
-              <div className="flex items-center gap-1.5 p-1 pl-3.5 rounded-full bg-[#050816] border border-[rgba(120,160,255,0.22)] focus-within:border-[#3478F6] transition-colors">
+            <div className="p-3">
+              <div className="flex items-center gap-1.5 p-1 pl-3.5 rounded-full bg-card border border-line focus-within:border-brand transition-colors">
                 <input
                   ref={inputRef}
                   type="text"
@@ -315,14 +311,14 @@ export function SpaceGuideChat() {
                   disabled={sending}
                   placeholder="დასვი კითხვა კოსმოსზე..."
                   aria-label="კითხვა კოსმოსის გიდს"
-                  className="flex-1 min-w-0 bg-transparent text-[13px] text-[#F5F7FF] placeholder-[#A4AEC4]/60 focus:outline-none disabled:opacity-60"
+                  className="flex-1 min-w-0 bg-transparent text-sm text-ink placeholder-mute focus:outline-none disabled:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => void handleSend()}
                   disabled={sending || !input.trim()}
                   aria-label="გაგზავნა"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#3478F6] hover:bg-[#2a67d8] text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-brand hover:bg-brand-dark text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
                 >
                   <Send className="w-4 h-4" />
                 </button>

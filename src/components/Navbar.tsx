@@ -6,6 +6,7 @@ import { useAstro } from '../context/AstroContext';
 import { cn, getCosmicRank } from '../lib/utils';
 import { BrandLogo } from './BrandLogo';
 import { ASTRO_EASE } from './MotionPrimitives';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -84,12 +85,12 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 h-16 lg:h-20 bg-[#050816]/75 backdrop-blur-lg border-b border-[rgba(100,130,255,0.14)]">
-        <div className="max-w-[1400px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
+      <header className="fixed top-0 left-0 right-0 z-40 h-16 lg:h-20 bg-bg/92 backdrop-blur-lg">
+        <div className="wrap h-full flex items-center justify-between gap-4">
           {/* Left: Brand */}
           <Link
             to="/"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6] rounded-[8px] py-1"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-2xl py-1"
             aria-label="AstroBrain მთავარი გვერდი"
           >
             <BrandLogo size="sm" />
@@ -97,7 +98,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
           {/* Center: Desktop Navigation with sliding active indicator */}
           <nav
-            className="hidden lg:flex items-center gap-4 xl:gap-6"
+            className="hidden xl:flex items-center gap-0.5"
             aria-label="მთავარი ნავიგაცია"
           >
             {DESKTOP_LINKS.map((item) => {
@@ -106,22 +107,21 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 <Link
                   key={item.to}
                   to={item.to}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative py-2.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6] rounded-[4px]',
-                    active
-                      ? 'text-[#F5F7FF]'
-                      : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+                    'relative px-2.5 py-2.5 text-sm whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                    active ? 'font-semibold text-ink' : 'text-mute hover:text-ink'
                   )}
                 >
-                  {item.label}
                   {active && (
                     <motion.span
                       layoutId="astro-nav-underline"
                       transition={{ duration: 0.25, ease: ASTRO_EASE }}
                       aria-hidden="true"
-                      className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#3478F6]"
+                      className="absolute inset-0 rounded-full bg-raise"
                     />
                   )}
+                  <span className="relative">{item.label}</span>
                 </Link>
               );
             })}
@@ -133,16 +133,17 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               type="button"
               onClick={onOpenSearch}
               aria-label="კურსების ძიება"
-              className="h-10 w-10 md:w-40 xl:w-48 md:px-4 inline-flex items-center justify-center md:justify-start gap-2.5 rounded-full border border-[rgba(100,130,255,0.22)] bg-[#0A1022]/85 text-[#A4AEC4] hover:text-[#F5F7FF] hover:border-[#3478F6]/50 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6] whitespace-nowrap shrink-0"
+              className="h-11 w-11 inline-flex items-center justify-center gap-2.5 rounded-full bg-card hover:bg-raise text-mute hover:text-ink transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="hidden md:inline text-xs truncate">ძებნა...</span>
+              <Search className="w-5 h-5 shrink-0" aria-hidden="true" />
             </button>
 
-            <div className="hidden lg:flex items-center gap-2.5">
+            <ThemeToggle />
+
+            <div className="hidden sm:flex items-center gap-2.5">
               {user ? (
                 <>
-                  <span className="hidden xl:inline-flex items-center px-3.5 h-10 rounded-full bg-[#0D152B]/85 border border-[rgba(100,130,255,0.22)] text-xs font-medium text-[#F5F7FF] tabular-nums whitespace-nowrap shrink-0">
+                  <span className="hidden min-[1400px]:inline-flex items-center px-4 h-11 rounded-full bg-card text-sm font-semibold tabular-nums whitespace-nowrap">
                     {xp} XP
                   </span>
                   <div className="relative" ref={dropdownRef}>
@@ -151,13 +152,13 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                       onClick={() => setAccountOpen((prev) => !prev)}
                       aria-expanded={accountOpen}
                       aria-haspopup="menu"
-                      className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#0D152B]/85 border border-[rgba(100,130,255,0.28)] hover:border-[#3478F6]/60 text-sm font-medium text-[#F5F7FF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+                      className="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-card hover:bg-raise text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
-                      <UserIcon className="w-4 h-4 text-[#3478F6] shrink-0" />
-                      <span className="max-w-[130px] truncate">{displayName || 'ანგარიში'}</span>
+                      <UserIcon className="w-4 h-4 text-link shrink-0" />
+                      <span className="max-w-[130px] truncate xl:max-[1399px]:sr-only">{displayName || 'ანგარიში'}</span>
                       <ChevronDown
                         className={cn(
-                          'w-4 h-4 text-[#A4AEC4] shrink-0 transition-transform duration-200',
+                          'w-4 h-4 text-mute shrink-0 transition-transform duration-200',
                           accountOpen && 'rotate-180'
                         )}
                       />
@@ -171,29 +172,29 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 4, scale: 0.97 }}
                           transition={{ duration: 0.16, ease: ASTRO_EASE }}
-                          className="absolute right-0 mt-2 w-56 rounded-[12px] bg-[#0D152B] border border-[rgba(100,130,255,0.24)] shadow-2xl py-1.5 z-50 origin-top-right"
+                          className="absolute right-0 mt-2 w-56 rounded-3xl bg-card border border-line shadow-xl p-2 z-50 origin-top-right"
                         >
-                          <div className="px-4 py-2 text-[11px] text-[#3478F6] font-medium border-b border-[rgba(100,130,255,0.14)]">
+                          <div className="px-4 py-2 text-xs text-link font-medium border-b border-line">
                             {getCosmicRank(xp).title}
                           </div>
                           <Link
                             to="/profile"
                             role="menuitem"
-                            className="block px-4 py-2.5 text-sm text-[#F5F7FF] hover:bg-[#0A1022] transition-colors"
+                            className="block px-4 py-2.5 rounded-xl text-sm text-ink hover:bg-raise transition-colors"
                           >
                             ჩემი პროფილი
                           </Link>
                           <Link
                             to="/achievements"
                             role="menuitem"
-                            className="block px-4 py-2.5 text-sm text-[#F5F7FF] hover:bg-[#0A1022] transition-colors"
+                            className="block px-4 py-2.5 rounded-xl text-sm text-ink hover:bg-raise transition-colors"
                           >
                             მიღწევები
                           </Link>
                           <Link
                             to="/space-news"
                             role="menuitem"
-                            className="block px-4 py-2.5 text-sm text-[#F5F7FF] hover:bg-[#0A1022] transition-colors"
+                            className="block px-4 py-2.5 rounded-xl text-sm text-ink hover:bg-raise transition-colors"
                           >
                             კოსმოსური სიახლეები
                           </Link>
@@ -201,17 +202,17 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                             <Link
                               to="/teacher"
                               role="menuitem"
-                              className="block px-4 py-2.5 text-sm text-[#F5F7FF] hover:bg-[#0A1022] transition-colors"
+                              className="block px-4 py-2.5 rounded-xl text-sm text-ink hover:bg-raise transition-colors"
                             >
                               მასწავლებლის პანელი
                             </Link>
                           )}
-                          <div className="my-1 border-t border-[rgba(100,130,255,0.18)]" />
+                          <div className="my-1 border-t border-line" />
                           <button
                             type="button"
                             role="menuitem"
                             onClick={handleSignOut}
-                            className="w-full text-left px-4 py-2.5 text-sm text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0A1022] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                            className="w-full text-left px-4 py-2.5 rounded-xl text-sm text-mute hover:text-ink hover:bg-raise inline-flex items-center gap-2 transition-colors cursor-pointer"
                           >
                             <LogOut className="w-4 h-4" />
                             <span>გასვლა</span>
@@ -224,7 +225,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               ) : (
                 <Link
                   to="/auth"
-                  className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-[#0A1022]/70 border border-[rgba(100,130,255,0.38)] hover:border-[#3478F6] hover:bg-[#3478F6]/15 text-sm font-medium text-[#F5F7FF] whitespace-nowrap shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+                  className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-brand hover:bg-brand-dark text-sm font-semibold text-white whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   შესვლა
                 </Link>
@@ -235,7 +236,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="მენიუს გახსნა"
-              className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full border border-[rgba(100,130,255,0.22)] bg-[#0A1022] text-[#F5F7FF] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+              className="xl:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-card hover:bg-raise text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -246,7 +247,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
       {/* Animated Mobile Slide-Over Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="fixed inset-0 z-50 xl:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -258,11 +259,11 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
             />
             <motion.aside
               aria-label="მობილური მენიუ"
-              initial={{ x: -288 }}
+              initial={{ x: -320 }}
               animate={{ x: 0 }}
-              exit={{ x: -288 }}
+              exit={{ x: -320 }}
               transition={{ duration: 0.26, ease: ASTRO_EASE }}
-              className="fixed top-0 left-0 bottom-0 w-72 bg-[#0A1022] border-r border-[rgba(100,130,255,0.18)] flex flex-col justify-between p-5 overflow-y-auto"
+              className="fixed top-0 left-0 bottom-0 w-80 max-w-[88vw] bg-bg flex flex-col justify-between p-5 overflow-y-auto"
             >
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
@@ -273,18 +274,18 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="მენიუს დახურვა"
-                    className="w-10 h-10 inline-flex items-center justify-center rounded-[6px] text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B] cursor-pointer"
+                    className="w-10 h-10 inline-flex items-center justify-center rounded-xl text-mute hover:text-ink hover:bg-card cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 {user && (
-                  <div className="p-3.5 rounded-[8px] bg-[#0D152B] border border-[rgba(100,130,255,0.18)] space-y-1">
-                    <p className="text-sm font-semibold text-[#F5F7FF] truncate">
+                  <div className="p-3.5 rounded-2xl bg-card border border-line space-y-1">
+                    <p className="text-sm font-semibold text-ink truncate">
                       {displayName || 'მოსწავლე'}
                     </p>
-                    <p className="text-xs text-[#3478F6] font-medium tabular-nums">
+                    <p className="text-xs text-link font-medium tabular-nums">
                       {xp} XP
                     </p>
                   </div>
@@ -299,10 +300,10 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                         to={item.to}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          'px-3.5 py-2.5 rounded-[6px] text-sm font-medium transition-colors',
+                          'px-4 py-3 rounded-2xl text-lg font-medium transition-colors',
                           active
-                            ? 'bg-[#3478F6]/15 text-[#3478F6]'
-                            : 'text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B]'
+                            ? 'bg-raise text-ink'
+                            : 'text-mute hover:text-ink hover:bg-card'
                         )}
                       >
                         {item.label}
@@ -313,10 +314,10 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                     to="/profile"
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'px-3.5 py-2.5 rounded-[6px] text-sm font-medium transition-colors',
+                      'px-4 py-3 rounded-2xl text-lg font-medium transition-colors',
                       isActive('/profile')
-                        ? 'bg-[#3478F6]/15 text-[#3478F6]'
-                        : 'text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B]'
+                        ? 'bg-raise text-ink'
+                        : 'text-mute hover:text-ink hover:bg-card'
                     )}
                   >
                     ჩემი პროფილი
@@ -326,10 +327,10 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                       to="/teacher"
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        'px-3.5 py-2.5 rounded-[6px] text-sm font-medium transition-colors',
+                        'px-4 py-3 rounded-2xl text-lg font-medium transition-colors',
                         isActive('/teacher')
-                          ? 'bg-[#3478F6]/15 text-[#3478F6]'
-                          : 'text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B]'
+                          ? 'bg-raise text-ink'
+                          : 'text-mute hover:text-ink hover:bg-card'
                       )}
                     >
                       მასწავლებლის პანელი
@@ -338,12 +339,12 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                 </nav>
               </div>
 
-              <div className="pt-4 border-t border-[rgba(100,130,255,0.18)]">
+              <div className="pt-4 border-t border-line">
                 {user ? (
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.18)] text-sm font-medium text-[#F5F7FF] hover:border-[rgba(100,130,255,0.36)] cursor-pointer"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-card border border-line text-sm font-medium text-ink hover:border-line cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>გასვლა</span>
@@ -352,7 +353,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                   <Link
                     to="/auth"
                     onClick={() => setMobileOpen(false)}
-                    className="w-full h-11 inline-flex items-center justify-center rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-sm font-medium text-white"
+                    className="w-full h-11 inline-flex items-center justify-center rounded-xl bg-brand hover:bg-brand-dark text-sm font-medium text-white"
                   >
                     შესვლა / რეგისტრაცია
                   </Link>

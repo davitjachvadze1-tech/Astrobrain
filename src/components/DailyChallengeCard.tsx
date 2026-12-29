@@ -40,24 +40,24 @@ export function DailyChallengeCard() {
   };
 
   return (
-    <div className="astro-surface p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(100,130,255,0.16)] pb-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#3478F6]">
+    <div className="astro-surface h-full p-6 sm:p-9 flex flex-col justify-between gap-7">
+      <div className="flex flex-col-reverse gap-5">
+        <div className="space-y-3">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-link">
             <HelpCircle className="w-4 h-4" aria-hidden="true" />
             <span>დღის კოსმოსური გამოწვევა</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-bold text-[#F5F7FF]">
+          <h3 className="text-2xl sm:text-[1.9rem] leading-tight font-semibold">
             {challenge.question}
           </h3>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-xs font-semibold text-amber-300 tabular-nums">
-            <Flame className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-raise text-sm font-semibold text-warn tabular-nums">
+            <Flame className="w-3.5 h-3.5 text-warn" aria-hidden="true" />
             <span>სერია: {streakDays} დღე</span>
           </span>
-          <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#3478F6]/15 border border-[#3478F6]/40 text-xs font-semibold text-[#3478F6] tabular-nums">
+          <span className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-raise text-sm font-semibold text-link tabular-nums">
             <Zap className="w-3.5 h-3.5" aria-hidden="true" />
             <span>+{challenge.xpReward} XP</span>
           </span>
@@ -79,20 +79,20 @@ export function DailyChallengeCard() {
               disabled={alreadySolvedToday || feedback === 'correct' || submitting}
               onClick={() => void handleChooseOption(idx)}
               className={cn(
-                'p-3.5 rounded-[8px] border text-left text-sm font-medium flex items-center justify-between gap-2 transition-colors cursor-pointer disabled:cursor-default',
+                'px-5 py-4 min-h-16 rounded-2xl border-2 text-left text-base font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer disabled:cursor-default',
                 showAsCorrect
-                  ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200'
+                  ? 'bg-ok/12 border-ok text-ink'
                   : showAsWrong
-                  ? 'bg-red-500/15 border-red-400/50 text-red-200'
-                  : 'bg-[#0A1022] border-[rgba(100,130,255,0.2)] text-[#F5F7FF] hover:border-[#3478F6]'
+                  ? 'bg-bad/12 border-bad text-ink'
+                  : 'bg-bg border-line text-ink hover:border-brand'
               )}
             >
               <span>{opt}</span>
               {showAsCorrect && (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-ok shrink-0" aria-hidden="true" />
               )}
               {showAsWrong && (
-                <XCircle className="w-4 h-4 text-red-400 shrink-0" aria-hidden="true" />
+                <XCircle className="w-4 h-4 text-bad shrink-0" aria-hidden="true" />
               )}
             </button>
           );
@@ -100,16 +100,16 @@ export function DailyChallengeCard() {
       </div>
 
       {(alreadySolvedToday || feedback === 'correct') && (
-        <div className="p-3.5 rounded-[8px] bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 space-y-1">
+        <div className="p-5 rounded-2xl bg-ok/10 text-xs sm:text-sm text-ok space-y-1">
           <p className="font-semibold">
             {rewardMessage || 'დღევანდელი გამოწვევა შესრულებულია!'}
           </p>
-          <p className="text-[#A4AEC4]">{challenge.explanation}</p>
+          <p className="text-mute">{challenge.explanation}</p>
         </div>
       )}
 
       {feedback === 'wrong' && (
-        <p className="text-xs sm:text-sm text-amber-300" role="status">
+        <p className="text-xs sm:text-sm text-warn" role="status">
           სცადე სხვა ვარიანტი და მიიღე +{challenge.xpReward} XP!
         </p>
       )}

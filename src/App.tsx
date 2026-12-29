@@ -61,7 +61,7 @@ function AppShell() {
       location.pathname.startsWith('/astronaut/'));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#050816] text-[#F5F7FF]">
+    <div className="min-h-screen flex flex-col bg-bg text-ink">
       <ScrollToTop />
       {!isAuthRoute && <Navbar onOpenSearch={() => setSearchOpen(true)} />}
 

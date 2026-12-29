@@ -25,18 +25,18 @@ export function SpaceImage({
     return (
       <div
         className={cn(
-          'flex flex-col items-center justify-center bg-[#0A1022] text-[#A4AEC4] p-4 text-center',
+          'flex flex-col items-center justify-center bg-panel text-mute p-4 text-center',
           className
         )}
       >
-        <Telescope className="w-7 h-7 text-[#3478F6] mb-2" aria-hidden="true" />
+        <Telescope className="w-7 h-7 text-link mb-2" aria-hidden="true" />
         <span className="text-xs line-clamp-2">{alt}</span>
       </div>
     );
   }
 
   return (
-    <div className={cn('overflow-hidden bg-[#0A1022]', className)}>
+    <div className={cn('overflow-hidden bg-panel', className)}>
       <img
         src={src}
         alt={alt}

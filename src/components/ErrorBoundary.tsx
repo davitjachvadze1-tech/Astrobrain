@@ -29,16 +29,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#050816] text-[#F5F7FF] flex items-center justify-center px-4">
+        <div className="min-h-screen bg-bg text-ink flex items-center justify-center px-4">
           <div className="max-w-md w-full astro-surface p-6 text-center space-y-4">
-            <h1 className="text-xl font-bold">გვერდის ჩატვირთვის შეცდომა</h1>
-            <p className="text-sm text-[#A4AEC4]">
+            <h1 className="text-xl font-semibold">გვერდის ჩატვირთვის შეცდომა</h1>
+            <p className="text-sm text-mute">
               სამწუხაროდ, აპლიკაციაში ტექნიკური შეფერხება დაფიქსირდა. სცადეთ გვერდის განახლება.
             </p>
             <button
               type="button"
               onClick={() => window.location.assign('/')}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#3478F6] hover:bg-[#2968dc] text-white text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-medium transition-colors cursor-pointer"
             >
               მთავარზე დაბრუნება
             </button>

@@ -15,7 +15,8 @@ import {
 } from 'lucide-react';
 import { useAstro } from '../context/AstroContext';
 import { ACHIEVEMENTS_CATALOG, type AchievementDefinition } from '../data/achievements';
-import { ASTRO_EASE, Reveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { ASTRO_EASE, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { PageHeader } from '../components/PageHeader';
 import { cn } from '../lib/utils';
 
 function AchievementBadgeIcon({
@@ -27,7 +28,7 @@ function AchievementBadgeIcon({
 }) {
   const iconClass = cn(
     'w-6 h-6',
-    earned ? 'text-[#3478F6]' : 'text-[#A4AEC4]'
+    earned ? 'text-white' : 'text-mute'
   );
 
   switch (icon) {
@@ -89,34 +90,14 @@ export function AchievementsPage() {
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
-      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[rgba(100,130,255,0.16)] pb-6">
-        <div className="space-y-2">
-          <p className="text-xs font-medium tracking-wide uppercase text-[#3478F6]">
-            კოსმოსური ჯილდოები
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#F5F7FF]">
-            მიღწევები
-          </h1>
-          <p className="text-sm sm:text-base text-[#A4AEC4]">
-            დაასრულე ქვიზები, დააგროვე XP და მოიპოვე ყველა ჯილდო
-          </p>
-        </div>
+    <div className="wrap pt-10 sm:pt-14 space-y-8">
+      <PageHeader title="მიღწევები" description="დაასრულე ქვიზები, დააგროვე XP და მოიპოვე ყველა ჯილდო">
+        <p className="title-xl tabular-nums" aria-label={`მოპოვებულია ${earnedCount}, სულ ${ACHIEVEMENTS_CATALOG.length}`}>
+          {earnedCount} / {ACHIEVEMENTS_CATALOG.length}
+        </p>
+      </PageHeader>
 
-        <div className="astro-surface px-5 py-3 flex items-center gap-3 self-start sm:self-auto">
-          <div className="w-10 h-10 rounded-[6px] bg-[#3478F6]/15 border border-[#3478F6]/35 flex items-center justify-center shrink-0">
-            <Trophy className="w-5 h-5 text-[#3478F6]" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-xs text-[#A4AEC4]">მოპოვებული</p>
-            <p className="text-lg font-bold text-[#F5F7FF] tabular-nums">
-              {earnedCount} / {ACHIEVEMENTS_CATALOG.length}
-            </p>
-          </div>
-        </div>
-      </Reveal>
-
-      <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <StaggerGrid className="grid lg:grid-cols-2 gap-x-16 border-t border-line">
         {ACHIEVEMENTS_CATALOG.map((ach) => {
           const isEarned = Boolean(earnedAchievements[ach.id]);
           const currentVal = isEarned ? ach.requirementValue : getCurrentValue(ach);
@@ -129,17 +110,16 @@ export function AchievementsPage() {
             <StaggerItem key={ach.id}>
               <article
                 className={cn(
-                  'astro-surface astro-card-hover h-full p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors',
-                  isEarned ? 'border-[#3478F6]/50' : 'opacity-90'
+                  'h-full py-7 flex flex-col justify-between gap-4 border-b border-line'
                 )}
               >
                 <div className="flex items-start gap-4">
                   <div
                     className={cn(
-                      'w-12 h-12 rounded-[8px] border flex items-center justify-center shrink-0 transition-colors',
+                      'w-15 h-15 rounded-full flex items-center justify-center shrink-0 transition-colors',
                       isEarned
-                        ? 'bg-[#3478F6]/15 border-[#3478F6]/45'
-                        : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)]'
+                        ? 'bg-brand'
+                        : 'bg-raise'
                     )}
                   >
                     <AchievementBadgeIcon icon={ach.icon} earned={isEarned} />
@@ -147,25 +127,25 @@ export function AchievementsPage() {
 
                   <div className="flex-1 min-w-0 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-base sm:text-lg font-semibold text-[#F5F7FF]">
+                      <h2 className="text-xl font-semibold text-ink">
                         {ach.name}
                       </h2>
-                      <span className="text-xs font-semibold text-[#3478F6] tabular-nums shrink-0">
+                      <span className="text-xs font-semibold text-link tabular-nums shrink-0">
                         +{ach.xpReward} XP
                       </span>
                     </div>
-                    <p className="text-sm text-[#A4AEC4] leading-relaxed">
+                    <p className="text-sm text-mute leading-relaxed">
                       {ach.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-2 pt-3 border-t border-[rgba(100,130,255,0.14)]">
+                <div className="space-y-2 sm:pl-19">
                   <div className="flex items-center justify-between text-xs">
                     <span
                       className={cn(
                         'inline-flex items-center gap-1.5 font-medium',
-                        isEarned ? 'text-emerald-400' : 'text-[#A4AEC4]'
+                        isEarned ? 'text-ok' : 'text-mute'
                       )}
                     >
                       {isEarned ? (
@@ -180,12 +160,12 @@ export function AchievementsPage() {
                         </>
                       )}
                     </span>
-                    <span className="text-[#F5F7FF] font-medium tabular-nums">
+                    <span className="text-ink font-medium tabular-nums">
                       {currentVal} / {ach.requirementValue}
                     </span>
                   </div>
 
-                  <div className="h-2 w-full rounded-[4px] bg-[#0A1022] border border-[rgba(100,130,255,0.16)] overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-raise overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${pct}%` }}
@@ -193,7 +173,7 @@ export function AchievementsPage() {
                       transition={{ duration: 0.7, ease: ASTRO_EASE }}
                       className={cn(
                         'h-full',
-                        isEarned ? 'bg-emerald-500' : 'bg-[#3478F6]'
+                        isEarned ? 'bg-ok' : 'bg-brand'
                       )}
                     />
                   </div>

@@ -1022,46 +1022,46 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
   };
 
   return (
-    <div className="relative w-full h-[580px] sm:h-[660px] rounded-[12px] overflow-hidden border border-[rgba(100,130,255,0.22)] bg-[#050816]">
+    <div className="theme-dark relative w-full h-[720px] lg:h-[760px] rounded-[2rem] overflow-hidden border border-line bg-bg">
       {/* Isolated WebGL mount container */}
       <div ref={canvasMountRef} className="w-full h-full" />
 
       {/* Minimal Top-Left Selected Celestial Telemetry (No backdrop-blur over WebGL) */}
-      <div className="pointer-events-auto absolute top-4 left-4 max-w-xs sm:max-w-sm rounded-[10px] bg-[#0A1022]/92 border border-[rgba(100,130,255,0.26)] p-4 space-y-2.5 shadow-xl">
+      <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-auto sm:w-[400px] rounded-3xl bg-panel/90 p-5 sm:p-7 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-[#3478F6] uppercase tracking-wider">
+            <p className="text-xs font-medium text-link">
               {activeBody.typeLabel}
             </p>
-            <h2 className="text-lg font-bold text-[#F5F7FF] truncate">
-              {activeBody.name} ({activeBody.englishName})
+            <h2 className="text-3xl sm:text-4xl leading-tight font-semibold truncate">
+              {activeBody.name}
             </h2>
           </div>
           <span
-            className="w-4 h-4 rounded-full shrink-0 border border-white/25"
+            className="hidden"
             style={{ backgroundColor: activeBody.baseColor }}
             aria-hidden="true"
           />
         </div>
 
-        <p className="text-xs text-[#A4AEC4] leading-relaxed">{activeBody.fact}</p>
+        <p className="hidden sm:block text-base text-ink/85 leading-relaxed">{activeBody.fact}</p>
 
-        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[rgba(100,130,255,0.16)] text-[11px]">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 text-xs">
           <div>
-            <span className="text-[#A4AEC4] block">მანძილი მზიდან</span>
-            <span className="text-[#F5F7FF] font-medium tabular-nums">{activeBody.distanceLabel}</span>
+            <span className="text-mute block">მანძილი მზიდან</span>
+            <span className="text-base font-semibold tabular-nums">{activeBody.distanceLabel}</span>
           </div>
           <div>
-            <span className="text-[#A4AEC4] block">დიამეტრი</span>
-            <span className="text-[#F5F7FF] font-medium tabular-nums">{activeBody.diameterLabel}</span>
+            <span className="text-mute block">დიამეტრი</span>
+            <span className="text-base font-semibold tabular-nums">{activeBody.diameterLabel}</span>
           </div>
           <div>
-            <span className="text-[#A4AEC4] block">ორბიტული პერიოდი</span>
-            <span className="text-[#F5F7FF] font-medium tabular-nums">{activeBody.periodLabel}</span>
+            <span className="text-mute block">ორბიტული პერიოდი</span>
+            <span className="text-base font-semibold tabular-nums">{activeBody.periodLabel}</span>
           </div>
           <div>
-            <span className="text-[#A4AEC4] block">ტემპერატურა</span>
-            <span className="text-[#F5F7FF] font-medium tabular-nums">{activeBody.temperatureLabel}</span>
+            <span className="text-mute block">ტემპერატურა</span>
+            <span className="text-base font-semibold tabular-nums">{activeBody.temperatureLabel}</span>
           </div>
         </div>
       </div>
@@ -1071,7 +1071,7 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
         <button
           type="button"
           onClick={() => setDockExpanded((prev) => !prev)}
-          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0A1022]/95 border border-[rgba(100,130,255,0.28)] text-[11px] font-medium text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer transition-colors"
+          className="pointer-events-auto mb-1.5 inline-flex items-center gap-1.5 px-4 min-h-10 rounded-full bg-panel/90 text-xs font-medium text-mute hover:text-ink cursor-pointer transition-colors"
         >
           {dockExpanded ? (
             <>
@@ -1087,9 +1087,9 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
         </button>
 
         {dockExpanded && (
-          <div className="pointer-events-auto w-full max-w-[920px] rounded-[12px] bg-[#0A1022]/95 border border-[rgba(100,130,255,0.26)] p-3 space-y-2.5 shadow-2xl">
+          <div className="pointer-events-auto w-full max-w-[1080px] rounded-3xl bg-panel/90 p-3.5 space-y-3">
             {/* Planet Selector Strip */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            <div className="flex items-center gap-1.5 strip overflow-x-auto">
               {SOLAR_BODIES.map((body) => {
                 const selected = body.id === activeId;
                 return (
@@ -1098,10 +1098,10 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
                     type="button"
                     onClick={() => handleSelectPlanet(body)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium whitespace-nowrap shrink-0 border transition-colors cursor-pointer',
+                      'inline-flex items-center gap-1.5 h-11 px-4 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer',
                       selected
-                        ? 'bg-[#3478F6] border-[#3478F6] text-white'
-                        : 'bg-[#0D152B] border-[rgba(100,130,255,0.2)] text-[#A4AEC4] hover:text-[#F5F7FF]'
+                        ? 'bg-brand border-brand text-white'
+                        : 'bg-raise border-transparent text-ink hover:border-brand'
                     )}
                   >
                     <span
@@ -1116,21 +1116,21 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
             </div>
 
             {/* Playback & Camera Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[rgba(100,130,255,0.14)]">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="strip flex items-center gap-2 max-w-full overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setPlaying((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.24)] text-xs font-medium text-[#F5F7FF] hover:border-[#3478F6] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-raise whitespace-nowrap shrink-0 text-sm font-semibold text-ink cursor-pointer"
                 >
                   {playing ? (
                     <>
-                      <Pause className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+                      <Pause className="w-3.5 h-3.5 text-link" aria-hidden="true" />
                       <span>პაუზა</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+                      <Play className="w-3.5 h-3.5 text-link" aria-hidden="true" />
                       <span>გაგრძელება</span>
                     </>
                   )}
@@ -1139,10 +1139,10 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
                 <button
                   type="button"
                   onClick={() => setShowOrbits((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.24)] text-xs font-medium text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-raise whitespace-nowrap shrink-0 text-sm font-semibold text-mute hover:text-ink cursor-pointer"
                 >
                   {showOrbits ? (
-                    <Eye className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+                    <Eye className="w-3.5 h-3.5 text-link" aria-hidden="true" />
                   ) : (
                     <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
@@ -1152,16 +1152,16 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
                 <button
                   type="button"
                   onClick={handleResetView}
-                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.24)] text-xs font-medium text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full bg-raise whitespace-nowrap shrink-0 text-sm font-semibold text-mute hover:text-ink cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>სრული ხედი</span>
                 </button>
               </div>
 
-              <div className="flex items-center gap-2.5 text-xs">
-                <label htmlFor="orbit-speed-slider" className="text-[#A4AEC4] whitespace-nowrap">
-                  სიჩქარე: <span className="text-[#F5F7FF] font-semibold tabular-nums">{speedMultiplier.toFixed(1)}x</span>
+              <div className="flex items-center gap-3 text-sm">
+                <label htmlFor="orbit-speed-slider" className="text-mute whitespace-nowrap">
+                  სიჩქარე: <span className="text-ink font-semibold tabular-nums">{speedMultiplier.toFixed(1)}x</span>
                 </label>
                 <input
                   id="orbit-speed-slider"
@@ -1171,7 +1171,7 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
                   step="0.2"
                   value={speedMultiplier}
                   onChange={(e) => setSpeedMultiplier(Number(e.target.value))}
-                  className="w-24 sm:w-32 accent-[#3478F6] cursor-pointer"
+                  className="w-24 sm:w-32 accent-brand cursor-pointer"
                 />
               </div>
             </div>

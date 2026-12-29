@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Eye, EyeOff, GraduationCap, Loader2, User as UserIcon } from 'lucide-react';
 import { mapAuthErrorToGeorgian, useAstro } from '../context/AstroContext';
 import { BrandLogo } from '../components/BrandLogo';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { ASTRO_EASE } from '../components/MotionPrimitives';
 import { cn } from '../lib/utils';
 
@@ -100,26 +101,32 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen starfield-bg bg-[#050816] flex flex-col items-center justify-center px-4 py-10 relative overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: ASTRO_EASE }}
-        className="mb-8"
-      >
-        <Link to="/" aria-label="დაბრუნება AstroBrain მთავარ გვერდზე">
-          <BrandLogo size="lg" />
-        </Link>
-      </motion.div>
+    <div className="min-h-screen grid lg:grid-cols-[1.15fr_1fr] gap-2 p-2 sm:p-4">
+      <div className="theme-dark relative hidden lg:flex items-end overflow-hidden rounded-[2rem] bg-bg">
+        <img
+          src="/src/assets/images/home_course_astronaut_1795097095656.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-[43%_center]"
+        />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg/90 to-transparent" />
+        <p className="relative p-12 title-lg max-w-xl">სწავლა გართობასთან ერთად</p>
+      </div>
 
+      <div className="flex flex-col px-3 sm:px-8 py-3">
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" aria-label="დაბრუნება AstroBrain მთავარ გვერდზე" className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            <BrandLogo />
+          </Link>
+          <ThemeToggle />
+        </div>
       <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, delay: 0.06, ease: ASTRO_EASE }}
-        className="w-full max-w-md astro-surface p-6 sm:p-8 space-y-5"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: ASTRO_EASE }}
+        className="w-full max-w-md m-auto py-10 space-y-6"
       >
         {/* Mode Switch */}
-        <div className="relative grid grid-cols-2 gap-1 p-1 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)]">
+        <div className="relative grid grid-cols-2 gap-1 p-1 rounded-full bg-card">
           <button
             type="button"
             onClick={() => {
@@ -127,15 +134,15 @@ export function AuthPage() {
               setError(null);
             }}
             className={cn(
-              'relative z-10 h-10 rounded-[5px] text-sm font-medium transition-colors cursor-pointer',
-              mode === 'login' ? 'text-white' : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+              'relative z-10 h-11 rounded-full text-sm font-semibold transition-colors cursor-pointer',
+              mode === 'login' ? 'text-white' : 'text-mute hover:text-ink'
             )}
           >
             {mode === 'login' && (
               <motion.span
                 layoutId="auth-mode-pill"
                 transition={{ duration: 0.25, ease: ASTRO_EASE }}
-                className="absolute inset-0 -z-10 rounded-[5px] bg-[#3478F6]"
+                className="absolute inset-0 -z-10 rounded-full bg-brand"
                 aria-hidden="true"
               />
             )}
@@ -148,15 +155,15 @@ export function AuthPage() {
               setError(null);
             }}
             className={cn(
-              'relative z-10 h-10 rounded-[5px] text-sm font-medium transition-colors cursor-pointer',
-              mode === 'register' ? 'text-white' : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+              'relative z-10 h-11 rounded-full text-sm font-semibold transition-colors cursor-pointer',
+              mode === 'register' ? 'text-white' : 'text-mute hover:text-ink'
             )}
           >
             {mode === 'register' && (
               <motion.span
                 layoutId="auth-mode-pill"
                 transition={{ duration: 0.25, ease: ASTRO_EASE }}
-                className="absolute inset-0 -z-10 rounded-[5px] bg-[#3478F6]"
+                className="absolute inset-0 -z-10 rounded-full bg-brand"
                 aria-hidden="true"
               />
             )}
@@ -171,12 +178,12 @@ export function AuthPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: ASTRO_EASE }}
-            className="space-y-1"
+            className="space-y-3"
           >
-            <h1 className="text-xl sm:text-2xl font-bold text-[#F5F7FF]">
+            <h1 className="text-4xl leading-tight font-semibold">
               {mode === 'login' ? 'შედი შენს ანგარიშში' : 'შექმენი ანგარიში'}
             </h1>
-            <p className="text-sm text-[#A4AEC4]">
+            <p className="text-sm text-mute">
               {mode === 'login'
                 ? 'შეინახე ქულები, მიღწევები და გააგრძელე სწავლა მონაცემთა ბაზაში.'
                 : 'აირჩიე როლი და შეუერთდი ასტრონომიის სასწავლო პლატფორმას.'}
@@ -195,32 +202,32 @@ export function AuthPage() {
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
               className="space-y-2 overflow-hidden"
             >
-              <span className="block text-xs font-medium text-[#A4AEC4]">აირჩიე როლი</span>
+              <span className="block text-sm font-semibold">აირჩიე როლი</span>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => setRoleChoice('student')}
                   className={cn(
-                    'h-11 px-2 rounded-[6px] border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap',
+                    'h-11 px-2 rounded-full border text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap',
                     roleChoice === 'student'
-                      ? 'bg-[#3478F6]/15 border-[#3478F6] text-[#F5F7FF]'
-                      : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF]'
+                      ? 'bg-raise border-brand text-ink'
+                      : 'bg-card border-transparent text-mute hover:text-ink'
                   )}
                 >
-                  <UserIcon className="w-4 h-4 shrink-0 text-[#3478F6]" aria-hidden="true" />
+                  <UserIcon className="w-4 h-4 shrink-0 text-link" aria-hidden="true" />
                   <span>მოსწავლე</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setRoleChoice('teacher')}
                   className={cn(
-                    'h-11 px-2 rounded-[6px] border text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap',
+                    'h-11 px-2 rounded-full border text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap',
                     roleChoice === 'teacher'
-                      ? 'bg-[#3478F6]/15 border-[#3478F6] text-[#F5F7FF]'
-                      : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF]'
+                      ? 'bg-raise border-brand text-ink'
+                      : 'bg-card border-transparent text-mute hover:text-ink'
                   )}
                 >
-                  <GraduationCap className="w-4 h-4 shrink-0 text-[#3478F6]" aria-hidden="true" />
+                  <GraduationCap className="w-4 h-4 shrink-0 text-link" aria-hidden="true" />
                   <span>მასწავლებელი</span>
                 </button>
               </div>
@@ -233,10 +240,10 @@ export function AuthPage() {
           type="button"
           onClick={() => void handleGoogleAuth()}
           disabled={submitting || googleSubmitting}
-          className="w-full h-11 inline-flex items-center justify-center gap-2.5 rounded-[6px] bg-[#0A1022] hover:bg-[#101935] border border-[rgba(100,130,255,0.32)] hover:border-[#3478F6] text-[#F5F7FF] text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="btn btn-soft w-full disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {googleSubmitting ? (
-            <Loader2 className="w-4 h-4 animate-spin text-[#3478F6]" aria-hidden="true" />
+            <Loader2 className="w-4 h-4 animate-spin text-link" aria-hidden="true" />
           ) : (
             <GoogleLogoIcon />
           )}
@@ -246,9 +253,9 @@ export function AuthPage() {
         </button>
 
         <div className="relative flex items-center gap-3">
-          <span className="flex-1 h-px bg-[rgba(100,130,255,0.18)]" aria-hidden="true" />
-          <span className="text-[11px] uppercase tracking-wider text-[#A4AEC4]">ან ელფოსტით</span>
-          <span className="flex-1 h-px bg-[rgba(100,130,255,0.18)]" aria-hidden="true" />
+          <span className="flex-1 h-px bg-line" aria-hidden="true" />
+          <span className="text-xs text-mute">ან ელფოსტით</span>
+          <span className="flex-1 h-px bg-line" aria-hidden="true" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -262,7 +269,7 @@ export function AuthPage() {
                 transition={{ duration: 0.22, ease: ASTRO_EASE }}
                 className="space-y-1.5 overflow-hidden"
               >
-                <label htmlFor="auth-fullname" className="block text-xs font-medium text-[#A4AEC4]">
+                <label htmlFor="auth-fullname" className="block text-sm font-semibold">
                   სახელი და გვარი
                 </label>
                 <input
@@ -272,14 +279,14 @@ export function AuthPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="მაგ. ნინო ბერიძე"
-                  className="w-full h-11 px-3.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-sm text-[#F5F7FF] placeholder-[#A4AEC4]/50 focus:outline-none focus:border-[#3478F6] transition-colors"
+                  className="w-full h-13 px-4 rounded-2xl bg-card border border-line text-base text-ink placeholder-mute focus:outline-none focus:border-brand transition-colors"
                 />
               </motion.div>
             )}
           </AnimatePresence>
 
           <div className="space-y-1.5">
-            <label htmlFor="auth-email" className="block text-xs font-medium text-[#A4AEC4]">
+            <label htmlFor="auth-email" className="block text-sm font-semibold">
               ელფოსტა
             </label>
             <input
@@ -290,12 +297,12 @@ export function AuthPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full h-11 px-3.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-sm text-[#F5F7FF] placeholder-[#A4AEC4]/50 focus:outline-none focus:border-[#3478F6] transition-colors"
+              className="w-full h-13 px-4 rounded-2xl bg-card border border-line text-base text-ink placeholder-mute focus:outline-none focus:border-brand transition-colors"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="auth-password" className="block text-xs font-medium text-[#A4AEC4]">
+            <label htmlFor="auth-password" className="block text-sm font-semibold">
               პაროლი
             </label>
             <div className="relative">
@@ -308,13 +315,13 @@ export function AuthPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="მინიმუმ 6 სიმბოლო"
-                className="w-full h-11 pl-3.5 pr-11 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-sm text-[#F5F7FF] placeholder-[#A4AEC4]/50 focus:outline-none focus:border-[#3478F6] transition-colors"
+                className="w-full h-13 pl-4 pr-13 rounded-2xl bg-card border border-line text-base text-ink placeholder-mute focus:outline-none focus:border-brand transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'პაროლის დამალვა' : 'პაროლის ჩვენება'}
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded-[4px] text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-full text-mute hover:text-ink cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -329,7 +336,7 @@ export function AuthPage() {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: ASTRO_EASE }}
                 role="alert"
-                className="p-3.5 rounded-[6px] bg-red-500/10 border border-red-500/35 text-xs sm:text-sm text-red-300 leading-relaxed"
+                className="p-4 rounded-2xl bg-bad/10 text-sm text-bad leading-relaxed"
               >
                 {error}
               </motion.div>
@@ -339,13 +346,14 @@ export function AuthPage() {
           <button
             type="submit"
             disabled={submitting || googleSubmitting}
-            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-sm font-medium disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn btn-main w-full disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
             <span>{mode === 'login' ? 'ელფოსტით შესვლა' : 'ელფოსტით რეგისტრაცია'}</span>
           </button>
         </form>
       </motion.div>
+      </div>
     </div>
   );
 }

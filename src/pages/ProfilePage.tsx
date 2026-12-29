@@ -105,27 +105,27 @@ export function ProfilePage() {
 
   if (!authReady || progressLoading) {
     return (
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-[#A4AEC4]">
-        <Loader2 className="w-7 h-7 animate-spin text-[#3478F6]" aria-hidden="true" />
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-mute">
+        <Loader2 className="w-7 h-7 animate-spin text-link" aria-hidden="true" />
         <p className="text-sm">პროფილის მონაცემები იტვირთება...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+    <div className="wrap pt-10 sm:pt-14 space-y-8">
       {/* Header & Level Summary */}
       <Reveal className="astro-surface p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-[8px] bg-[#0A1022] border border-[rgba(100,130,255,0.28)] flex items-center justify-center shrink-0">
-              <UserIcon className="w-7 h-7 text-[#3478F6]" aria-hidden="true" />
+            <div className="w-20 h-20 rounded-full bg-raise flex items-center justify-center shrink-0">
+              <UserIcon className="w-9 h-9" aria-hidden="true" />
             </div>
             <div className="space-y-1 min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF] truncate">
+              <h1 className="title-lg truncate">
                 {user ? displayName || 'მოსწავლე' : 'სტუმრის პროფილი'}
               </h1>
-              <p className="text-sm text-[#A4AEC4]">
+              <p className="text-sm text-mute">
                 {user
                   ? `${ROLE_LABELS[role ?? 'student'] ?? 'მოსწავლე'} · წოდება: ${cosmicRank.title}`
                   : `წოდება: ${cosmicRank.title} · დროებითი პროგრესი`}
@@ -134,52 +134,52 @@ export function ProfilePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <div className="px-4 py-2.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-center">
-              <p className="text-xs text-[#A4AEC4]">სერია</p>
-              <p className="text-xl font-bold text-amber-300 tabular-nums inline-flex items-center gap-1">
-                <Flame className="w-4 h-4 text-amber-400" aria-hidden="true" />
+            <div className="px-3 text-left min-w-20">
+              <p className="text-xs text-mute">სერია</p>
+              <p className="text-3xl font-semibold text-warn tabular-nums inline-flex items-center gap-1">
+                <Flame className="w-4 h-4 text-warn" aria-hidden="true" />
                 <span>{streakDays}</span>
               </p>
             </div>
-            <div className="px-4 py-2.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-center">
-              <p className="text-xs text-[#A4AEC4]">დონე</p>
-              <p className="text-xl font-bold text-[#F5F7FF] tabular-nums">{level}</p>
+            <div className="px-3 text-left min-w-20">
+              <p className="text-xs text-mute">დონე</p>
+              <p className="text-3xl font-semibold text-ink tabular-nums">{level}</p>
             </div>
-            <div className="px-4 py-2.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-center">
-              <p className="text-xs text-[#A4AEC4]">სულ XP</p>
-              <p className="text-xl font-bold text-[#3478F6] tabular-nums">{xp}</p>
+            <div className="px-3 text-left min-w-20">
+              <p className="text-xs text-mute">სულ XP</p>
+              <p className="text-3xl font-semibold text-link tabular-nums">{xp}</p>
             </div>
           </div>
         </div>
 
         {/* XP Progress Bar to Next Level */}
-        <div className="space-y-2 pt-2 border-t border-[rgba(100,130,255,0.14)]">
+        <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-            <span className="text-[#A4AEC4]">
+            <span className="text-mute">
               პროგრესი დონემდე {level + 1}
               {cosmicRank.nextThreshold && ` · შემდეგი წოდება ${cosmicRank.nextThreshold} XP-ზე`}
             </span>
-            <span className="text-[#F5F7FF] font-medium tabular-nums">
+            <span className="text-ink font-medium tabular-nums">
               {progressPct} / 100 XP (დარჩენილია {xpToNext} XP)
             </span>
           </div>
-          <div className="h-2.5 w-full rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-raise overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.75, ease: ASTRO_EASE }}
-              className="h-full bg-[#3478F6]"
+              className="h-full bg-brand"
             />
           </div>
         </div>
 
         {authSyncError && user && (
-          <div className="p-4 rounded-[6px] bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm text-red-200">{authSyncError}</p>
+          <div className="p-4 rounded-xl bg-bad/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-bad">{authSyncError}</p>
             <button
               type="button"
               onClick={() => void retryAccountSync()}
-              className="inline-flex items-center justify-center h-9 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               თავიდან სინქრონიზაცია
             </button>
@@ -187,13 +187,13 @@ export function ProfilePage() {
         )}
 
         {!user && (
-          <div className="p-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm text-[#A4AEC4]">
+          <div className="p-4 rounded-xl bg-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-mute">
               შედი ანგარიშში, რათა შეინახო შენი პროგრესი, მოხვდე ლიდერბორდში და მიიღო მიღწევები ყველა მოწყობილობაზე.
             </p>
             <Link
               to="/auth"
-              className="inline-flex items-center justify-center h-10 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center justify-center h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors"
             >
               შესვლა / რეგისტრაცია
             </Link>
@@ -209,14 +209,14 @@ export function ProfilePage() {
         <Reveal className="astro-surface p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-medium text-[#3478F6]">
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-link">
                 <School className="w-4 h-4" aria-hidden="true" />
                 <span>სასკოლო კლასი</span>
               </div>
-              <h2 className="text-lg font-bold text-[#F5F7FF]">
+              <h2 className="text-2xl leading-tight font-semibold">
                 {classroomCode ? `გაწევრიანებული კლასი: ${classroomCode}` : 'შეუერთდი მასწავლებლის კლასს'}
               </h2>
-              <p className="text-xs sm:text-sm text-[#A4AEC4]">
+              <p className="text-xs sm:text-sm text-mute">
                 {classroomCode
                   ? 'შენი კლასის დავალებები ხელმისაწვდომია სასწავლო კურსების გვერდზე.'
                   : 'შეიყვანე მასწავლებლის მიერ მოწოდებული კლასის კოდი და შეასრულე დავალებები.'}
@@ -227,32 +227,32 @@ export function ProfilePage() {
               <div className="flex items-center gap-2.5 shrink-0">
                 <Link
                   to="/learn"
-                  className="inline-flex items-center justify-center h-10 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium"
+                  className="inline-flex items-center justify-center h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium"
                 >
                   დავალებების ნახვა
                 </Link>
                 <button
                   type="button"
                   onClick={() => void leaveClassroom()}
-                  className="h-10 px-4 rounded-[6px] border border-[rgba(100,130,255,0.24)] text-xs sm:text-sm text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+                  className="h-11 px-4 rounded-full border border-line text-xs sm:text-sm text-mute hover:text-ink cursor-pointer"
                 >
                   კლასის დატოვება
                 </button>
               </div>
             ) : (
-              <form onSubmit={(e) => void handleJoinClass(e)} className="flex items-center gap-2 shrink-0">
+              <form onSubmit={(e) => void handleJoinClass(e)} className="flex items-center gap-2 min-w-0">
                 <input
                   type="text"
                   value={joinCodeInput}
                   onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                   placeholder="კოდი (მაგ: ASTRO7)"
                   maxLength={12}
-                  className="w-40 h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.24)] text-sm font-mono text-[#F5F7FF] uppercase focus:outline-none focus:border-[#3478F6]"
+                  className="w-52 min-w-0 h-11 px-4 rounded-full bg-panel border border-line text-sm text-ink uppercase focus:outline-none focus:border-brand"
                 />
                 <button
                   type="submit"
                   disabled={joiningClass}
-                  className="h-10 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
+                  className="h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
                 >
                   გაწევრიანება
                 </button>
@@ -260,8 +260,8 @@ export function ProfilePage() {
             )}
           </div>
 
-          {classError && <p className="text-xs text-red-300">{classError}</p>}
-          {classSuccess && <p className="text-xs text-emerald-400">{classSuccess}</p>}
+          {classError && <p className="text-xs text-bad">{classError}</p>}
+          {classSuccess && <p className="text-xs text-ok">{classSuccess}</p>}
         </Reveal>
       )}
 
@@ -269,11 +269,11 @@ export function ProfilePage() {
       <StaggerGrid className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <BookOpen className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <BookOpen className="w-4 h-4 text-link" aria-hidden="true" />
               <span>დასრულებული ქვიზები</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">
+            <p className="text-2xl font-semibold text-ink tabular-nums">
               {completedCount} / {totalQuizzes}
             </p>
           </div>
@@ -281,11 +281,11 @@ export function ProfilePage() {
 
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <Glasses className="w-4 h-4 text-[#8957F5]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <Glasses className="w-4 h-4 text-violet" aria-hidden="true" />
               <span>XP საფეხურით გახსნილი VR მისიები</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">
+            <p className="text-2xl font-semibold text-ink tabular-nums">
               {unlockedVrCount} / {VR_MISSIONS.length}
             </p>
           </div>
@@ -293,11 +293,11 @@ export function ProfilePage() {
 
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <Award className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <Award className="w-4 h-4 text-link" aria-hidden="true" />
               <span>კოსმოსური წოდება</span>
             </div>
-            <p className="text-lg font-bold text-[#F5F7FF] truncate">
+            <p className="text-2xl font-semibold text-ink truncate">
               {cosmicRank.title}
             </p>
           </div>
@@ -312,23 +312,23 @@ export function ProfilePage() {
         {/* Completed Quizzes List */}
         <Reveal delay={0.05} className="astro-surface p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-[#F5F7FF]">დასრულებული ქვიზები</h2>
+            <h2 className="text-2xl leading-tight font-semibold">დასრულებული ქვიზები</h2>
             <Link
               to="/quiz"
-              className="text-xs font-medium text-[#3478F6] hover:text-[#5b93ff] transition-colors"
+              className="text-xs font-medium text-link hover:text-link-hover transition-colors"
             >
               ყველა ქვიზი
             </Link>
           </div>
 
           {completedList.length === 0 ? (
-            <div className="p-5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.14)] text-center space-y-3">
-              <p className="text-sm text-[#A4AEC4]">
+            <div className="p-5 rounded-xl bg-panel text-center space-y-3">
+              <p className="text-sm text-mute">
                 ჯერ არცერთი ქვიზი არ გაქვს დასრულებული.
               </p>
               <Link
                 to="/quiz"
-                className="inline-flex items-center justify-center h-9 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs font-medium transition-colors"
+                className="inline-flex items-center justify-center h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-medium transition-colors"
               >
                 პირველი ქვიზის დაწყება
               </Link>
@@ -340,18 +340,18 @@ export function ProfilePage() {
                 return (
                   <li
                     key={record.quizId}
-                    className="p-3.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.16)] flex items-center justify-between gap-3"
+                    className="p-3.5 rounded-xl bg-panel flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <CheckCircle2
-                        className="w-4 h-4 text-emerald-400 shrink-0"
+                        className="w-4 h-4 text-ok shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="text-sm font-medium text-[#F5F7FF] truncate">
+                      <span className="text-sm font-medium text-ink truncate">
                         {quizInfo?.title ?? record.quizId}
                       </span>
                     </div>
-                    <span className="text-xs font-semibold text-[#3478F6] tabular-nums shrink-0">
+                    <span className="text-xs font-semibold text-link tabular-nums shrink-0">
                       {record.score} / {record.maxScore}
                     </span>
                   </li>
@@ -364,10 +364,10 @@ export function ProfilePage() {
         {/* VR Missions XP Unlock Statuses */}
         <Reveal delay={0.1} className="astro-surface p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-[#F5F7FF]">VR მისიების სტატუსი</h2>
+            <h2 className="text-2xl leading-tight font-semibold">VR მისიების სტატუსი</h2>
             <Link
               to="/vr-gallery"
-              className="text-xs font-medium text-[#3478F6] hover:text-[#5b93ff] transition-colors"
+              className="text-xs font-medium text-link hover:text-link-hover transition-colors"
             >
               გალერიაში გადასვლა
             </Link>
@@ -380,32 +380,32 @@ export function ProfilePage() {
                 <li
                   key={mission.id}
                   className={cn(
-                    'p-3.5 rounded-[6px] bg-[#0A1022] border flex items-center justify-between gap-3',
+                    'p-3.5 rounded-xl bg-panel flex items-center justify-between gap-3',
                     unlocked
-                      ? 'border-[rgba(100,130,255,0.22)]'
-                      : 'border-[rgba(100,130,255,0.12)] opacity-80'
+                      ? 'border-line'
+                      : 'border-line opacity-80'
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {unlocked ? (
                       <CheckCircle2
-                        className="w-4 h-4 text-emerald-400 shrink-0"
+                        className="w-4 h-4 text-ok shrink-0"
                         aria-hidden="true"
                       />
                     ) : (
                       <Lock
-                        className="w-4 h-4 text-[#A4AEC4] shrink-0"
+                        className="w-4 h-4 text-mute shrink-0"
                         aria-hidden="true"
                       />
                     )}
-                    <span className="text-sm font-medium text-[#F5F7FF] truncate">
+                    <span className="text-sm font-medium text-ink truncate">
                       {mission.title}
                     </span>
                   </div>
                   <span
                     className={cn(
                       'inline-flex items-center gap-1 text-xs font-medium tabular-nums shrink-0',
-                      unlocked ? 'text-emerald-400' : 'text-[#A4AEC4]'
+                      unlocked ? 'text-ok' : 'text-mute'
                     )}
                   >
                     <Zap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -422,8 +422,8 @@ export function ProfilePage() {
       <Reveal delay={0.12} className="astro-surface p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-base font-semibold text-[#F5F7FF]">პროგრესის მართვა</h2>
-            <p className="text-xs sm:text-sm text-[#A4AEC4]">
+            <h2 className="text-base font-semibold text-ink">პროგრესის მართვა</h2>
+            <p className="text-xs sm:text-sm text-mute">
               ქულების (XP), დონის, დასრულებული ქვიზებისა და მიღწევების სრული გასუფთავება.
             </p>
           </div>
@@ -436,7 +436,7 @@ export function ProfilePage() {
                 setResetSuccess(false);
                 setResetError(null);
               }}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[6px] bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-red-300 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-bad text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <Trash2 className="w-4 h-4" aria-hidden="true" />
               <span>პროგრესის წაშლა</span>
@@ -451,10 +451,10 @@ export function ProfilePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
-              className="p-4 rounded-[6px] bg-red-500/10 border border-red-500/35 space-y-3"
+              className="p-4 rounded-xl bg-bad/10 space-y-3"
             >
-              <div className="flex items-start gap-2.5 text-sm text-red-200">
-                <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 text-sm text-bad">
+                <AlertTriangle className="w-5 h-5 text-bad shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   დარწმუნებული ხარ, რომ გსურს მთელი პროგრესის წაშლა? ეს მოქმედება შეუქცევადია და ქულები განულდება.
                 </p>
@@ -464,7 +464,7 @@ export function ProfilePage() {
                   type="button"
                   disabled={resetting}
                   onClick={() => setConfirmReset(false)}
-                  className="h-9 px-3.5 rounded-[6px] border border-[rgba(100,130,255,0.24)] text-xs sm:text-sm text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+                  className="h-11 px-3.5 rounded-xl border border-line text-xs sm:text-sm text-mute hover:text-ink cursor-pointer"
                 >
                   გაუქმება
                 </button>
@@ -472,7 +472,7 @@ export function ProfilePage() {
                   type="button"
                   disabled={resetting}
                   onClick={() => void handleConfirmReset()}
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-[6px] bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
                 >
                   {resetting && <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />}
                   <span>დიახ, წაშლა</span>
@@ -489,7 +489,7 @@ export function ProfilePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               role="alert"
-              className="text-sm text-red-300"
+              className="text-sm text-bad"
             >
               {resetError}
             </motion.p>
@@ -503,7 +503,7 @@ export function ProfilePage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               role="status"
-              className="text-sm text-emerald-400"
+              className="text-sm text-ok"
             >
               შენი პროგრესი წარმატებით წაიშალა.
             </motion.p>

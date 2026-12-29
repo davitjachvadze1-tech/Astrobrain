@@ -22,6 +22,7 @@ import {
   Layers,
   Loader2,
   Newspaper,
+  Orbit,
   Pause,
   RotateCw,
   Volume2,
@@ -31,6 +32,7 @@ import {
 import { useAstro } from '../context/AstroContext';
 import { LESSON_TOPICS } from '../data/topics';
 import { ASTRO_EASE, Reveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { PageHeader } from '../components/PageHeader';
 import { SpaceImage } from '../components/SpaceImage';
 import { db } from '../lib/firebase';
 import { cn } from '../lib/utils';
@@ -330,92 +332,68 @@ export function LearnPage() {
       : null;
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+    <div className="wrap pt-10 sm:pt-14 space-y-12">
       {/* Header & Overall Progress */}
-      <Reveal className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#3478F6]">
-              აღმოაჩინე · ისწავლე
-            </p>
-            <div className="flex items-center gap-3">
-              <span className="w-1.5 h-8 rounded-full bg-[#3478F6] shrink-0" aria-hidden="true" />
-              <h1 className="text-3xl sm:text-4xl font-bold text-[#F5F7FF]">
-                სასწავლო კურსები
-              </h1>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to="/solar-system"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#A4AEC4] hover:text-[#F5F7FF] transition-colors"
-            >
-              <Compass className="w-4 h-4 text-[#8957F5]" aria-hidden="true" />
-              <span>3D მზის სისტემა</span>
-            </Link>
-            <Link
-              to="/sky-map"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#A4AEC4] hover:text-[#F5F7FF] transition-colors"
-            >
-              <Compass className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
-              <span>ვირტუალური ცის რუკა</span>
-            </Link>
-            <Link
-              to="/space-news"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#3478F6] hover:text-[#5c94ff] transition-colors"
-            >
-              <Newspaper className="w-4 h-4" aria-hidden="true" />
-              <span>კვირის კოსმოსური სიახლეები</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="astro-surface p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="font-medium text-[#F5F7FF]">
+      <PageHeader title="სასწავლო კურსები">
+        <div className="w-full sm:w-96">
+          <div className="flex items-center justify-between gap-4">
+            <span className="font-semibold">
               დასრულებული თემები:{' '}
               <span className="tabular-nums">
                 {completedTopicCount} / {LESSON_TOPICS.length}
               </span>
             </span>
-            <span className="text-[#3478F6] font-semibold tabular-nums">{progressPercent}%</span>
+            <span className="text-mute tabular-nums">{progressPercent}%</span>
           </div>
-          <div className="w-full h-2.5 rounded-[4px] bg-[#050816] border border-[rgba(100,130,255,0.18)] overflow-hidden">
+          <div className="mt-3 h-2.5 rounded-full bg-raise overflow-hidden">
             <motion.div
-              className="h-full bg-[#3478F6]"
+              className="h-full rounded-full bg-brand"
               initial={{ width: 0 }}
               animate={{ width: `${progressPercent}%` }}
               transition={{ duration: 0.6, ease: ASTRO_EASE }}
             />
           </div>
         </div>
-      </Reveal>
+      </PageHeader>
+
+      <nav aria-label="სხვა გზები" className="flex flex-wrap gap-3">
+        <Link to="/solar-system" className="btn btn-soft">
+          <Orbit className="w-5 h-5" aria-hidden="true" />
+          <span>3D მზის სისტემა</span>
+        </Link>
+        <Link to="/sky-map" className="btn btn-soft">
+          <Compass className="w-5 h-5" aria-hidden="true" />
+          <span>ვირტუალური ცის რუკა</span>
+        </Link>
+        <Link to="/space-news" className="btn btn-soft whitespace-normal text-left">
+          <Newspaper className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <span>კვირის კოსმოსური სიახლეები</span>
+        </Link>
+      </nav>
 
       {/* Classroom Assignments Section for Enrolled Students */}
       {user && classroomCode && (
         <Reveal className="astro-surface p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(100,130,255,0.16)] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
             <div className="flex items-center gap-2.5">
-              <ClipboardList className="w-5 h-5 text-[#8957F5]" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-[#F5F7FF]">
+              <ClipboardList className="w-5 h-5 text-violet" aria-hidden="true" />
+              <h2 className="text-lg font-semibold text-ink">
                 კლასის დავალებები ({classroomCode})
               </h2>
             </div>
             {loadingAssignments && (
-              <Loader2 className="w-4 h-4 animate-spin text-[#3478F6]" aria-hidden="true" />
+              <Loader2 className="w-4 h-4 animate-spin text-link" aria-hidden="true" />
             )}
           </div>
 
           {assignmentError && (
-            <p className="text-xs text-red-300" role="alert">
+            <p className="text-xs text-bad" role="alert">
               {assignmentError}
             </p>
           )}
 
           {assignments.length === 0 && !loadingAssignments ? (
-            <p className="text-sm text-[#A4AEC4]">
+            <p className="text-sm text-mute">
               ამ კლასში მასწავლებლის მიერ დამატებული დავალებები ჯერ არ არის.
             </p>
           ) : (
@@ -426,25 +404,25 @@ export function LearnPage() {
                 return (
                   <div
                     key={a.id}
-                    className="p-4 rounded-[8px] bg-[#0A1022] border border-[rgba(100,130,255,0.2)] space-y-3"
+                    className="p-4 rounded-2xl bg-panel border border-line space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-[#F5F7FF]">{a.title}</h3>
-                      <span className="text-xs font-semibold text-[#3478F6] tabular-nums shrink-0">
+                      <h3 className="text-sm font-semibold text-ink">{a.title}</h3>
+                      <span className="text-xs font-semibold text-link tabular-nums shrink-0">
                         +{a.xpReward} XP
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#A4AEC4] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-mute leading-relaxed">
                       {a.question}
                     </p>
 
                     {sub ? (
                       <div
                         className={cn(
-                          'p-2.5 rounded-[6px] text-xs font-medium',
+                          'p-2.5 rounded-xl text-xs font-medium',
                           sub.isCorrect
-                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-amber-500/15 text-amber-200 border border-amber-500/30'
+                            ? 'bg-emerald-500/15 text-ok border border-emerald-500/30'
+                            : 'bg-amber-500/15 text-warn border border-amber-500/30'
                         )}
                       >
                         {sub.isCorrect
@@ -459,7 +437,7 @@ export function LearnPage() {
                             type="button"
                             disabled={isSubmitting}
                             onClick={() => void handleSubmitAssignment(a, idx)}
-                            className="p-2.5 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.22)] hover:border-[#3478F6] text-left text-xs text-[#F5F7FF] cursor-pointer disabled:opacity-60 transition-colors"
+                            className="p-2.5 rounded-xl bg-card border border-line hover:border-brand text-left text-xs text-ink cursor-pointer disabled:opacity-60 transition-colors"
                           >
                             {opt}
                           </button>
@@ -475,65 +453,49 @@ export function LearnPage() {
       )}
 
       {/* 10 Topics Grid */}
-      <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {LESSON_TOPICS.map((topic) => {
+      <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12">
+        {LESSON_TOPICS.map((topic, idx) => {
           const isCompleted = Boolean(completedQuizzes[topic.quizId]);
+          const isLead = idx === 0;
           return (
-            <StaggerItem key={topic.id}>
+            <StaggerItem key={topic.id} className={isLead ? 'sm:col-span-2 lg:col-span-3' : undefined}>
               <button
                 type="button"
                 onClick={() => openLesson(topic.id)}
-                className="astro-surface astro-card-hover overflow-hidden flex flex-col w-full h-full text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+                className="block w-full text-left cursor-pointer group rounded-[1.75rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
-                <div className="relative w-full">
+                <div className="relative">
                   <SpaceImage
                     src={topic.image}
-                    alt={topic.title}
+                    alt=""
                     priority={topic.number <= 3}
-                    className="aspect-video w-full"
-                    imgClassName="group-hover:scale-[1.04] transition-transform duration-500"
+                    className={cn(
+                      'w-full rounded-[1.75rem]',
+                      isLead ? 'aspect-[16/10] lg:aspect-[2.6/1]' : 'aspect-[16/10]'
+                    )}
+                    imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0D152B] via-[#0D152B]/40 to-transparent pointer-events-none"
-                    aria-hidden="true"
-                  />
+                  {isCompleted && (
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0F6B3D]">
+                      <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                      <span>დასრულებული</span>
+                    </span>
+                  )}
                 </div>
-                <div className="p-5 flex-1 w-full flex flex-col justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-medium text-[#A4AEC4] tabular-nums">
-                        გაკვეთილი {String(topic.number).padStart(2, '0')}
-                      </span>
-                      {isCompleted && (
-                        <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
-                          <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>დასრულებული</span>
-                        </span>
-                      )}
-                    </div>
-                    <h2 className="text-lg font-semibold text-[#F5F7FF] group-hover:text-[#3478F6] transition-colors">
-                      {topic.title}
-                    </h2>
-                    <p className="text-sm text-[#A4AEC4] leading-relaxed">{topic.description}</p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-[rgba(100,130,255,0.14)] text-xs text-[#A4AEC4]">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1 text-[#3478F6] font-medium tabular-nums">
-                        <Zap className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{topic.maxXp} XP</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{topic.durationLabel}</span>
-                      </span>
-                    </div>
-                    <ArrowRight
-                      className="w-4 h-4 text-[#A4AEC4] group-hover:text-[#3478F6] group-hover:translate-x-1 transition-all"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
+                <h2 className={cn('mt-5 leading-tight font-semibold', isLead ? 'text-3xl lg:text-4xl' : 'text-2xl')}>
+                  {topic.title}
+                </h2>
+                <p className="mt-1.5 text-mute">{topic.description}</p>
+                <p className="mt-3 flex items-center gap-5 text-sm text-mute">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="w-[18px] h-[18px]" aria-hidden="true" />
+                    <span>{topic.durationLabel}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Zap className="w-[18px] h-[18px]" aria-hidden="true" />
+                    <span>{topic.maxXp} XP</span>
+                  </span>
+                </p>
               </button>
             </StaggerItem>
           );
@@ -563,14 +525,14 @@ export function LearnPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
-              className="relative w-[95vw] max-w-[680px] max-h-[86vh] overflow-y-auto bg-[#0D152B] border border-[rgba(100,130,255,0.28)] rounded-[8px] shadow-2xl"
+              className="relative w-[95vw] max-w-[860px] max-h-[90vh] overflow-y-auto bg-bg border border-line rounded-[2rem] shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 py-4 bg-[#0D152B]/95 backdrop-blur-sm border-b border-[rgba(100,130,255,0.18)]">
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-bg/95 backdrop-blur-sm">
                 <div className="min-w-0">
-                  <p className="text-xs text-[#3478F6] font-medium tabular-nums">
+                  <p className="text-xs text-link font-medium tabular-nums">
                     გაკვეთილი {String(activeTopic.number).padStart(2, '0')} · {activeTopic.durationLabel} · მაქსიმუმ {activeTopic.maxXp} XP
                   </p>
-                  <h2 id="lesson-modal-title" className="text-lg sm:text-xl font-bold text-[#F5F7FF] truncate">
+                  <h2 id="lesson-modal-title" className="text-2xl sm:text-3xl leading-tight font-semibold truncate">
                     {activeTopic.title}
                   </h2>
                 </div>
@@ -579,24 +541,24 @@ export function LearnPage() {
                   type="button"
                   onClick={closeModal}
                   aria-label="გაკვეთილის დახურვა"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-[6px] text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0A1022] shrink-0 cursor-pointer"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-xl text-mute hover:text-ink hover:bg-panel shrink-0 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-5">
+              <div className="px-5 sm:px-8 pb-8 space-y-7">
                 {/* Audio Narration & Lesson / Flashcards Mode Switcher */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex rounded-[8px] bg-[#0A1022] p-1 border border-[rgba(100,130,255,0.2)]">
+                  <div className="inline-flex rounded-full bg-card p-1">
                     <button
                       type="button"
                       onClick={() => setModalTab('lesson')}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-colors cursor-pointer',
+                        'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer',
                         modalTab === 'lesson'
-                          ? 'bg-[#3478F6] text-white'
-                          : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+                          ? 'bg-brand text-white'
+                          : 'text-mute hover:text-ink'
                       )}
                     >
                       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -606,10 +568,10 @@ export function LearnPage() {
                       type="button"
                       onClick={() => setModalTab('flashcards')}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-colors cursor-pointer',
+                        'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold transition-colors cursor-pointer',
                         modalTab === 'flashcards'
-                          ? 'bg-[#8957F5] text-white'
-                          : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+                          ? 'bg-brand text-white'
+                          : 'text-mute hover:text-ink'
                       )}
                     >
                       <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -621,21 +583,21 @@ export function LearnPage() {
                     type="button"
                     disabled={ttsLoading}
                     onClick={() => void handleToggleAudio()}
-                    className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-[#0A1022] border border-[rgba(100,130,255,0.28)] hover:border-[#3478F6] text-xs font-medium text-[#F5F7FF] disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-2 h-12 px-5 rounded-full bg-card hover:bg-raise text-sm font-semibold disabled:opacity-60 cursor-pointer"
                   >
                     {ttsLoading ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3478F6]" aria-hidden="true" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-link" aria-hidden="true" />
                         <span>გახმოვანება იტვირთება...</span>
                       </>
                     ) : ttsPlaying ? (
                       <>
-                        <Pause className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+                        <Pause className="w-3.5 h-3.5 text-link" aria-hidden="true" />
                         <span>პაუზა</span>
                       </>
                     ) : (
                       <>
-                        <Volume2 className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+                        <Volume2 className="w-3.5 h-3.5 text-link" aria-hidden="true" />
                         <span>მოუსმინე გაკვეთილს</span>
                       </>
                     )}
@@ -645,9 +607,9 @@ export function LearnPage() {
                 {ttsError && (
                   <div
                     role="alert"
-                    className="p-3 rounded-[6px] bg-amber-500/10 border border-amber-500/35 flex items-center gap-2 text-xs text-amber-200"
+                    className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/35 flex items-center gap-2 text-xs text-warn"
                   >
-                    <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+                    <AlertCircle className="w-4 h-4 text-warn shrink-0" aria-hidden="true" />
                     <span>{ttsError}</span>
                   </div>
                 )}
@@ -657,21 +619,21 @@ export function LearnPage() {
                     <SpaceImage
                       src={activeTopic.image}
                       alt={activeTopic.title}
-                      className="aspect-video w-full rounded-[6px] border border-[rgba(100,130,255,0.18)]"
+                      className="aspect-video w-full rounded-3xl"
                     />
 
-                    <div className="space-y-4 text-sm sm:text-base text-[#F5F7FF] leading-relaxed">
+                    <div className="space-y-5 text-lg sm:text-xl leading-relaxed">
                       {activeTopic.content.map((paragraph, index) => (
                         <p key={index}>{paragraph}</p>
                       ))}
                     </div>
 
-                    <div className="p-4 sm:p-5 rounded-[8px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] space-y-3">
-                      <h3 className="text-sm font-semibold text-[#3478F6]">საინტერესო ფაქტები</h3>
-                      <ul className="space-y-2 text-sm text-[#A4AEC4]">
+                    <div className="p-6 sm:p-7 rounded-3xl bg-card space-y-3">
+                      <h3 className="text-lg font-semibold">საინტერესო ფაქტები</h3>
+                      <ul className="space-y-2.5 text-base text-mute">
                         {activeTopic.facts.map((fact, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
-                            <span className="text-[#3478F6] font-semibold mt-0.5">•</span>
+                            <span className="text-link font-semibold mt-0.5">•</span>
                             <span>{fact}</span>
                           </li>
                         ))}
@@ -684,15 +646,15 @@ export function LearnPage() {
                       <button
                         type="button"
                         onClick={() => setCardFlipped((prev) => !prev)}
-                        className="w-full min-h-[220px] p-6 sm:p-8 rounded-[12px] bg-[#0A1022] border border-[rgba(100,130,255,0.28)] hover:border-[#8957F5] flex flex-col items-center justify-center text-center gap-4 cursor-pointer transition-colors"
+                        className="w-full min-h-[280px] p-6 sm:p-10 rounded-3xl bg-card border border-transparent hover:border-brand/55 flex flex-col items-center justify-center text-center gap-4 cursor-pointer transition-colors"
                       >
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3478F6]">
+                        <span className="text-xs font-semibold text-link">
                           {cardFlipped ? 'პასუხი' : `შეკითხვა ${cardIndex + 1} / ${activeTopic.flashcards.length}`}
                         </span>
-                        <p className="text-base sm:text-xl font-bold text-[#F5F7FF] leading-relaxed max-w-lg">
+                        <p className="text-2xl sm:text-3xl font-semibold leading-snug max-w-xl">
                           {cardFlipped ? currentCard.back : currentCard.front}
                         </p>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-[#A4AEC4]">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-mute">
                           <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{cardFlipped ? 'კითხვაზე დაბრუნება' : 'დააკლიკე პასუხის სანახავად'}</span>
                         </span>
@@ -707,12 +669,12 @@ export function LearnPage() {
                               (prev - 1 + activeTopic.flashcards.length) % activeTopic.flashcards.length
                             );
                           }}
-                          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-xs font-medium text-[#F5F7FF] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-card hover:bg-raise text-sm font-semibold cursor-pointer"
                         >
                           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>წინა</span>
                         </button>
-                        <span className="text-xs text-[#A4AEC4] tabular-nums">
+                        <span className="text-xs text-mute tabular-nums">
                           {cardIndex + 1} / {activeTopic.flashcards.length}
                         </span>
                         <button
@@ -721,7 +683,7 @@ export function LearnPage() {
                             setCardFlipped(false);
                             setCardIndex((prev) => (prev + 1) % activeTopic.flashcards.length);
                           }}
-                          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-xs font-medium text-[#F5F7FF] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full bg-card hover:bg-raise text-sm font-semibold cursor-pointer"
                         >
                           <span>შემდეგი</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -735,7 +697,7 @@ export function LearnPage() {
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="h-11 px-5 rounded-full border border-[rgba(100,130,255,0.24)] text-sm font-medium text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0A1022] transition-colors cursor-pointer"
+                    className="btn btn-soft"
                   >
                     დახურვა
                   </button>
@@ -745,7 +707,7 @@ export function LearnPage() {
                       stopAudio();
                       navigate(`/quiz?topic=${activeTopic.quizId}`);
                     }}
-                    className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#3478F6] hover:bg-[#2a67d8] text-white text-sm font-medium shadow-[0_6px_22px_rgba(52,120,246,0.3)] transition-all cursor-pointer"
+                    className="btn btn-main"
                   >
                     <span>დაიწყე ქვიზი</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -189,20 +189,20 @@ export function CertificateCard() {
 
   return (
     <div className="astro-surface p-6 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(100,130,255,0.16)] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[#8957F5]">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-violet">
             {isUnlocked ? (
               <Award className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <Lock className="w-4 h-4 text-[#A4AEC4]" aria-hidden="true" />
+              <Lock className="w-4 h-4 text-mute" aria-hidden="true" />
             )}
             <span>პერსონალური მიღწევა</span>
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-[#F5F7FF]">
+          <h2 className="text-lg sm:text-xl font-semibold text-ink">
             მკვლევარის სერტიფიკატი
           </h2>
-          <p className="text-xs sm:text-sm text-[#A4AEC4]">
+          <p className="text-xs sm:text-sm text-mute">
             {isUnlocked
               ? 'გილოცავ! მიაღწიე საჭირო დონეს. შეგიძლია ჩამოტვირთო შენი სერტიფიკატი PNG ფორმატში.'
               : `სერტიფიკატის ჩამოტვირთვა იხსნება მე-${REQUIRED_CERTIFICATE_LEVEL} დონეზე (${REQUIRED_CERTIFICATE_XP} XP).`}
@@ -214,15 +214,15 @@ export function CertificateCard() {
             <a
               href={downloadUrl}
               download={`astrobrain-certificate-${learnerName}.png`}
-              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors self-start sm:self-auto"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>სერტიფიკატის ჩამოტვირთვა</span>
             </a>
           )
         ) : (
-          <div className="inline-flex items-center gap-2 h-10 px-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-xs font-medium text-[#A4AEC4] whitespace-nowrap shrink-0 self-start sm:self-auto">
-            <Lock className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-panel border border-line text-xs font-medium text-mute whitespace-nowrap shrink-0 self-start sm:self-auto">
+            <Lock className="w-3.5 h-3.5 text-link" aria-hidden="true" />
             <span className="tabular-nums">
               დონე {level} / {REQUIRED_CERTIFICATE_LEVEL}
             </span>
@@ -231,7 +231,7 @@ export function CertificateCard() {
       </div>
 
       {isUnlocked ? (
-        <div className="rounded-[8px] overflow-hidden border border-[rgba(100,130,255,0.22)] bg-[#050816]">
+        <div className="rounded-2xl overflow-hidden border border-line bg-bg">
           <canvas
             ref={canvasRef}
             width={1600}
@@ -240,28 +240,28 @@ export function CertificateCard() {
           />
         </div>
       ) : (
-        <div className="rounded-[8px] border border-[rgba(100,130,255,0.18)] bg-[#0A1022] p-6 sm:p-8 flex flex-col items-center text-center space-y-5">
-          <div className="w-14 h-14 rounded-full bg-[#0D152B] border border-[rgba(100,130,255,0.28)] flex items-center justify-center">
-            <Lock className="w-6 h-6 text-[#3478F6]" aria-hidden="true" />
+        <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8 flex flex-col items-center text-center space-y-5">
+          <div className="w-14 h-14 rounded-full bg-card border border-line flex items-center justify-center">
+            <Lock className="w-6 h-6 text-link" aria-hidden="true" />
           </div>
 
           <div className="space-y-1.5 max-w-md">
-            <h3 className="text-base sm:text-lg font-semibold text-[#F5F7FF]">
+            <h3 className="text-base sm:text-2xl leading-tight font-semibold">
               სერტიფიკატი დროებით დაბლოკილია
             </h3>
-            <p className="text-xs sm:text-sm text-[#A4AEC4] leading-relaxed">
+            <p className="text-xs sm:text-sm text-mute leading-relaxed">
               დააგროვე {REQUIRED_CERTIFICATE_XP} XP (მე-{REQUIRED_CERTIFICATE_LEVEL} დონე) კურსებისა და ქვიზების გავლით, რომ სერტიფიკატი გაიხსნას.
             </p>
           </div>
 
           <div className="w-full max-w-md space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#A4AEC4] tabular-nums">
+            <div className="flex items-center justify-between text-xs text-mute tabular-nums">
               <span>პროგრესი: {xp} / {REQUIRED_CERTIFICATE_XP} XP</span>
               <span>დარჩენილია {xpRemaining} XP</span>
             </div>
-            <div className="h-2.5 w-full rounded-full bg-[#050816] border border-[rgba(100,130,255,0.18)] overflow-hidden">
+            <div className="h-2.5 w-full rounded-full bg-bg border border-line overflow-hidden">
               <div
-                className="h-full bg-[#3478F6] rounded-full transition-all duration-500"
+                className="h-full bg-brand rounded-full transition-all duration-500"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -270,13 +270,13 @@ export function CertificateCard() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <Link
               to="/learn"
-              className="inline-flex items-center justify-center h-10 px-5 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center h-11 px-5 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium transition-colors"
             >
               კურსების ნახვა
             </Link>
             <Link
               to="/quiz"
-              className="inline-flex items-center justify-center h-10 px-5 rounded-[6px] border border-[rgba(100,130,255,0.24)] hover:border-[#3478F6] text-xs sm:text-sm font-medium text-[#F5F7FF] transition-colors"
+              className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-line hover:border-brand text-xs sm:text-sm font-medium text-ink transition-colors"
             >
               ქვიზების გავლა
             </Link>

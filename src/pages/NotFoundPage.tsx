@@ -10,26 +10,26 @@ export function NotFoundPage() {
         <div className="astro-surface p-8 sm:p-10 text-center space-y-5">
           <div className="relative w-16 h-16 mx-auto flex items-center justify-center">
             <span
-              className="absolute inset-0 rounded-full border border-dashed border-[#3478F6]/45 astro-orbit-slow"
+              className="absolute inset-0 rounded-full border border-dashed border-brand/45 astro-orbit-slow"
               aria-hidden="true"
             />
-            <div className="w-12 h-12 rounded-[8px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] flex items-center justify-center">
-              <Compass className="w-6 h-6 text-[#3478F6]" aria-hidden="true" />
+            <div className="w-12 h-12 rounded-2xl bg-panel border border-line flex items-center justify-center">
+              <Compass className="w-6 h-6 text-link" aria-hidden="true" />
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#3478F6] tabular-nums">404</p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F5F7FF]">
+            <p className="text-sm font-semibold text-link tabular-nums">404</p>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-ink">
               გვერდი ვერ მოიძებნა
             </h1>
-            <p className="text-sm sm:text-base text-[#A4AEC4]">
+            <p className="text-sm sm:text-base text-mute">
               სამწუხაროდ, ეს კოსმოსური მარშრუტი არ არსებობს ან გადატანილია სხვა მისამართზე.
             </p>
           </div>
           <div className="pt-2">
             <Link
               to="/"
-              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-medium transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>მთავარ გვერდზე დაბრუნება</span>

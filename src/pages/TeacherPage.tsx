@@ -309,8 +309,8 @@ export function TeacherPage() {
 
   if (!authReady || (user && progressLoading)) {
     return (
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-[#A4AEC4]">
-        <Loader2 className="w-7 h-7 animate-spin text-[#3478F6]" aria-hidden="true" />
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 flex flex-col items-center justify-center gap-3 text-mute">
+        <Loader2 className="w-7 h-7 animate-spin text-link" aria-hidden="true" />
         <p className="text-sm">უფლებების შემოწმება მიმდინარეობს...</p>
       </div>
     );
@@ -321,26 +321,26 @@ export function TeacherPage() {
       <div className="max-w-[700px] mx-auto px-4 sm:px-6 py-16">
         <Reveal>
           <div className="astro-surface p-8 text-center space-y-4">
-            <div className="w-12 h-12 rounded-[8px] bg-amber-500/15 border border-amber-500/35 flex items-center justify-center mx-auto">
-              <ShieldAlert className="w-6 h-6 text-amber-400" aria-hidden="true" />
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center mx-auto">
+              <ShieldAlert className="w-6 h-6 text-warn" aria-hidden="true" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#F5F7FF]">
+            <h1 className="text-xl sm:text-2xl font-semibold text-ink">
               ეს გვერდი ხელმისაწვდომია მხოლოდ მასწავლებლებისთვის
             </h1>
-            <p className="text-sm text-[#A4AEC4]">
+            <p className="text-sm text-mute">
               მოსწავლეების საერთო პროგრესისა და სტატისტიკის სანახავად საჭიროა მასწავლებლის ანგარიშით შესვლა.
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center h-10 px-5 rounded-[6px] border border-[rgba(100,130,255,0.24)] text-sm font-medium text-[#F5F7FF] hover:bg-[#0A1022] transition-colors"
+                className="inline-flex items-center justify-center h-11 px-5 rounded-full border border-line text-sm font-medium text-ink hover:bg-panel transition-colors"
               >
                 მთავარ გვერდზე დაბრუნება
               </Link>
               {!user && (
                 <Link
                   to="/auth"
-                  className="inline-flex items-center justify-center h-10 px-5 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-sm font-medium text-white transition-colors"
+                  className="inline-flex items-center justify-center h-11 px-5 rounded-full bg-brand hover:bg-brand-dark text-sm font-medium text-white transition-colors"
                 >
                   შესვლა
                 </Link>
@@ -353,16 +353,16 @@ export function TeacherPage() {
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
-      <Reveal className="space-y-2 border-b border-[rgba(100,130,255,0.16)] pb-6">
-        <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#3478F6]">
+    <div className="wrap pt-10 sm:pt-14 space-y-8">
+      <Reveal className="space-y-3 pb-3">
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-link">
           <GraduationCap className="w-4 h-4" aria-hidden="true" />
           <span>მასწავლებლის პანელი</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#F5F7FF]">
+        <h1 className="title-xl">
           კლასები, დავალებები და პროგრესი
         </h1>
-        <p className="text-sm sm:text-base text-[#A4AEC4]">
+        <p className="text-sm sm:text-base text-mute">
           შექმენი ვირტუალური კლასი, გაუზიარე მოსწავლეებს მოწვევის კოდი და თვალი ადევნე მათ მიღწევებს
         </p>
       </Reveal>
@@ -371,9 +371,9 @@ export function TeacherPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Create Classroom & Existing Class Codes */}
         <section className="astro-surface p-6 space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-[rgba(100,130,255,0.14)] pb-3">
-            <School className="w-5 h-5 text-[#3478F6]" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-[#F5F7FF]">ჩემი კლასები</h2>
+          <div className="flex items-center gap-2.5 border-b border-line pb-3">
+            <School className="w-5 h-5 text-link" aria-hidden="true" />
+            <h2 className="text-2xl leading-tight font-semibold">ჩემი კლასები</h2>
           </div>
 
           <form onSubmit={(e) => void handleCreateClassroom(e)} className="space-y-3">
@@ -384,7 +384,7 @@ export function TeacherPage() {
                 onChange={(e) => setNewClassName(e.target.value)}
                 placeholder="მაგ: მე-7 კლასი ასტრონომია"
                 maxLength={80}
-                className="sm:col-span-2 h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF] placeholder-[#A4AEC4]/60 focus:outline-none focus:border-[#3478F6]"
+                className="sm:col-span-2 h-11 px-3 rounded-xl bg-panel border border-line text-sm text-ink placeholder-mute focus:outline-none focus:border-brand"
               />
               <input
                 type="text"
@@ -392,40 +392,40 @@ export function TeacherPage() {
                 onChange={(e) => setNewClassCode(e.target.value.toUpperCase())}
                 placeholder="კოდი (6 სიმბ.)"
                 maxLength={12}
-                className="h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm font-mono text-[#F5F7FF] uppercase focus:outline-none focus:border-[#3478F6]"
+                className="h-11 px-3 rounded-xl bg-panel border border-line text-sm text-ink uppercase focus:outline-none focus:border-brand"
               />
             </div>
 
             <button
               type="submit"
               disabled={creatingClass}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-medium disabled:opacity-60 cursor-pointer"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               <span>კლასის შექმნა</span>
             </button>
-            {classMessage && <p className="text-xs text-[#A4AEC4]">{classMessage}</p>}
+            {classMessage && <p className="text-xs text-mute">{classMessage}</p>}
           </form>
 
           {classrooms.length > 0 && (
-            <ul className="space-y-2 pt-2 border-t border-[rgba(100,130,255,0.14)]">
+            <ul className="space-y-2 pt-2 border-t border-line">
               {classrooms.map((cls) => (
                 <li
                   key={cls.code}
-                  className="p-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] flex items-center justify-between gap-3"
+                  className="p-3 rounded-xl bg-panel flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#F5F7FF] truncate">{cls.name}</p>
-                    <p className="text-xs text-[#3478F6] font-mono">კოდი: {cls.code}</p>
+                    <p className="text-sm font-semibold text-ink truncate">{cls.name}</p>
+                    <p className="text-xs text-link tabular-nums">კოდი: {cls.code}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleCopyCode(cls.code)}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[6px] bg-[#0D152B] border border-[rgba(100,130,255,0.24)] text-xs text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1.5 h-11 px-3 rounded-full bg-card border border-line text-xs text-mute hover:text-ink cursor-pointer shrink-0"
                   >
                     {copiedCode === cls.code ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-ok" aria-hidden="true" />
                         <span>კოპირებულია</span>
                       </>
                     ) : (
@@ -443,13 +443,13 @@ export function TeacherPage() {
 
         {/* Create Custom Assignment */}
         <section className="astro-surface p-6 space-y-5">
-          <div className="flex items-center gap-2.5 border-b border-[rgba(100,130,255,0.14)] pb-3">
-            <ClipboardPlus className="w-5 h-5 text-[#8957F5]" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-[#F5F7FF]">დავალების შექმნა კლასისთვის</h2>
+          <div className="flex items-center gap-2.5 border-b border-line pb-3">
+            <ClipboardPlus className="w-5 h-5 text-violet" aria-hidden="true" />
+            <h2 className="text-2xl leading-tight font-semibold">დავალების შექმნა კლასისთვის</h2>
           </div>
 
           {classrooms.length === 0 ? (
-            <p className="text-sm text-[#A4AEC4]">
+            <p className="text-sm text-mute">
               დავალების გამოსაქვეყნებლად ჯერ შექმენი მინიმუმ ერთი კლასი.
             </p>
           ) : (
@@ -458,7 +458,7 @@ export function TeacherPage() {
                 <select
                   value={targetClassCode}
                   onChange={(e) => setTargetClassCode(e.target.value)}
-                  className="h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-sm text-ink"
                 >
                   {classrooms.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -472,7 +472,7 @@ export function TeacherPage() {
                   onChange={(e) => setAssignTitle(e.target.value)}
                   placeholder="დავალების სათაური"
                   maxLength={100}
-                  className="h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-sm text-ink"
                 />
               </div>
 
@@ -482,7 +482,7 @@ export function TeacherPage() {
                 onChange={(e) => setAssignQuestion(e.target.value)}
                 placeholder="დავალების შეკითხვა"
                 maxLength={300}
-                className="w-full h-10 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF]"
+                className="w-full h-11 px-3 rounded-xl bg-panel border border-line text-sm text-ink"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -492,7 +492,7 @@ export function TeacherPage() {
                   onChange={(e) => setOpt0(e.target.value)}
                   placeholder="ვარიანტი 1"
                   maxLength={140}
-                  className="h-9 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.2)] text-xs text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-xs text-ink"
                 />
                 <input
                   type="text"
@@ -500,7 +500,7 @@ export function TeacherPage() {
                   onChange={(e) => setOpt1(e.target.value)}
                   placeholder="ვარიანტი 2"
                   maxLength={140}
-                  className="h-9 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.2)] text-xs text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-xs text-ink"
                 />
                 <input
                   type="text"
@@ -508,7 +508,7 @@ export function TeacherPage() {
                   onChange={(e) => setOpt2(e.target.value)}
                   placeholder="ვარიანტი 3"
                   maxLength={140}
-                  className="h-9 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.2)] text-xs text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-xs text-ink"
                 />
                 <input
                   type="text"
@@ -516,18 +516,18 @@ export function TeacherPage() {
                   onChange={(e) => setOpt3(e.target.value)}
                   placeholder="ვარიანტი 4"
                   maxLength={140}
-                  className="h-9 px-3 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.2)] text-xs text-[#F5F7FF]"
+                  className="h-11 px-3 rounded-xl bg-panel border border-line text-xs text-ink"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex items-center gap-3 text-xs text-[#A4AEC4]">
+                <div className="flex items-center gap-3 text-xs text-mute">
                   <label className="flex items-center gap-1.5">
                     <span>სწორი პასუხი:</span>
                     <select
                       value={correctIndex}
                       onChange={(e) => setCorrectIndex(Number(e.target.value))}
-                      className="h-8 px-2 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-[#F5F7FF]"
+                      className="h-11 px-2 rounded-xl bg-panel border border-line text-ink"
                     >
                       <option value={0}>ვარიანტი 1</option>
                       <option value={1}>ვარიანტი 2</option>
@@ -543,7 +543,7 @@ export function TeacherPage() {
                       max={50}
                       value={xpReward}
                       onChange={(e) => setXpReward(Number(e.target.value))}
-                      className="w-16 h-8 px-2 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-[#F5F7FF] tabular-nums"
+                      className="w-16 h-11 px-2 rounded-xl bg-panel border border-line text-ink tabular-nums"
                     />
                   </label>
                 </div>
@@ -551,30 +551,30 @@ export function TeacherPage() {
                 <button
                   type="submit"
                   disabled={creatingAssignment}
-                  className="h-9 px-4 rounded-[6px] bg-[#8957F5] hover:bg-[#7746e0] text-white text-xs font-medium disabled:opacity-60 cursor-pointer"
+                  className="h-11 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-medium disabled:opacity-60 cursor-pointer"
                 >
                   გამოქვეყნება
                 </button>
               </div>
               {assignmentFeedback && (
-                <p className="text-xs text-[#A4AEC4]">{assignmentFeedback}</p>
+                <p className="text-xs text-mute">{assignmentFeedback}</p>
               )}
             </form>
           )}
 
           {assignments.length > 0 && (
-            <div className="pt-2 border-t border-[rgba(100,130,255,0.14)] space-y-2">
-              <p className="text-xs font-semibold text-[#A4AEC4]">გამოქვეყნებული დავალებები</p>
+            <div className="pt-2 border-t border-line space-y-2">
+              <p className="text-xs font-semibold text-mute">გამოქვეყნებული დავალებები</p>
               <ul className="space-y-1.5">
                 {assignments.slice(0, 4).map((a) => (
                   <li
                     key={a.id}
-                    className="text-xs flex items-center justify-between gap-2 p-2.5 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.14)]"
+                    className="text-xs flex items-center justify-between gap-2 p-2.5 rounded-xl bg-panel"
                   >
-                    <span className="text-[#F5F7FF] truncate">
+                    <span className="text-ink truncate">
                       [{a.classCode}] {a.title}
                     </span>
-                    <span className="text-[#3478F6] shrink-0 tabular-nums">
+                    <span className="text-link shrink-0 tabular-nums">
                       შესრულდა: {submissionCounts[a.id] ?? 0}
                     </span>
                   </li>
@@ -589,41 +589,41 @@ export function TeacherPage() {
       <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <Users className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <Users className="w-4 h-4 text-link" aria-hidden="true" />
               <span>მოსწავლეების რაოდენობა</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">{stats.count}</p>
+            <p className="text-2xl font-semibold text-ink tabular-nums">{stats.count}</p>
           </div>
         </StaggerItem>
 
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <Zap className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <Zap className="w-4 h-4 text-link" aria-hidden="true" />
               <span>სულ XP</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">{stats.totalXp}</p>
+            <p className="text-2xl font-semibold text-ink tabular-nums">{stats.totalXp}</p>
           </div>
         </StaggerItem>
 
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <TrendingUp className="w-4 h-4 text-[#8957F5]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <TrendingUp className="w-4 h-4 text-violet" aria-hidden="true" />
               <span>საშუალო დონე</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">{stats.avgLevel}</p>
+            <p className="text-2xl font-semibold text-ink tabular-nums">{stats.avgLevel}</p>
           </div>
         </StaggerItem>
 
         <StaggerItem>
           <div className="astro-surface astro-card-hover p-5 space-y-1.5 h-full">
-            <div className="flex items-center gap-2 text-xs text-[#A4AEC4]">
-              <BookOpen className="w-4 h-4 text-[#3478F6]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-xs text-mute">
+              <BookOpen className="w-4 h-4 text-link" aria-hidden="true" />
               <span>დასრულებული ქვიზები</span>
             </div>
-            <p className="text-2xl font-bold text-[#F5F7FF] tabular-nums">
+            <p className="text-2xl font-semibold text-ink tabular-nums">
               {stats.totalQuizzes}
             </p>
           </div>
@@ -634,7 +634,7 @@ export function TeacherPage() {
       <Reveal delay={0.04} className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px] max-w-md">
           <Search
-            className="w-4 h-4 text-[#A4AEC4] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-4 h-4 text-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -643,7 +643,7 @@ export function TeacherPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="მოძებნე მოსწავლე სახელით..."
             aria-label="მოსწავლის ძიება სახელით"
-            className="w-full h-11 pl-10 pr-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF] placeholder-[#A4AEC4]/60 focus:outline-none focus:border-[#3478F6] transition-colors"
+            className="w-full h-11 pl-10 pr-4 rounded-xl bg-panel border border-line text-sm text-ink placeholder-mute focus:outline-none focus:border-brand transition-colors"
           />
         </div>
 
@@ -652,7 +652,7 @@ export function TeacherPage() {
             value={selectedClassFilter}
             onChange={(e) => setSelectedClassFilter(e.target.value)}
             aria-label="კლასით გაფილტვრა"
-            className="h-11 px-4 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.22)] text-sm text-[#F5F7FF]"
+            className="h-11 px-4 rounded-xl bg-panel border border-line text-sm text-ink"
           >
             <option value="ALL">ყველა მოსწავლე</option>
             {classrooms.map((c) => (
@@ -666,18 +666,18 @@ export function TeacherPage() {
 
       {/* Table */}
       {loading ? (
-        <div className="astro-surface p-12 flex flex-col items-center justify-center gap-3 text-[#A4AEC4]">
-          <Loader2 className="w-7 h-7 animate-spin text-[#3478F6]" aria-hidden="true" />
+        <div className="astro-surface p-12 flex flex-col items-center justify-center gap-3 text-mute">
+          <Loader2 className="w-7 h-7 animate-spin text-link" aria-hidden="true" />
           <p className="text-sm">მონაცემები იტვირთება...</p>
         </div>
       ) : error ? (
         <Reveal>
           <div className="astro-surface p-8 text-center space-y-4">
-            <p className="text-sm text-red-300">{error}</p>
+            <p className="text-sm text-bad">{error}</p>
             <button
               type="button"
               onClick={() => void fetchTeacherDashboard()}
-              className="inline-flex items-center justify-center h-10 px-5 rounded-[6px] bg-[#3478F6] hover:bg-[#2a67d8] text-white text-sm font-medium cursor-pointer"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-semibold cursor-pointer"
             >
               ხელახლა ცდა
             </button>
@@ -685,7 +685,7 @@ export function TeacherPage() {
         </Reveal>
       ) : filteredStudents.length === 0 ? (
         <Reveal>
-          <div className="astro-surface p-10 text-center text-sm text-[#A4AEC4]">
+          <div className="astro-surface p-10 text-center text-sm text-mute">
             {searchTerm.trim() || selectedClassFilter !== 'ALL'
               ? 'მითითებული ფილტრით მოსწავლე ვერ მოიძებნა.'
               : 'მოსწავლეების მონაცემები ჯერ არ არის.'}
@@ -696,7 +696,7 @@ export function TeacherPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[600px]">
               <thead>
-                <tr className="border-b border-[rgba(100,130,255,0.18)] bg-[#0A1022] text-xs font-semibold text-[#A4AEC4]">
+                <tr className="border-b border-line bg-panel text-xs font-semibold text-mute">
                   <th className="py-3.5 px-4 sm:px-5 w-20">ადგილი</th>
                   <th className="py-3.5 px-4 sm:px-5">მოსწავლე</th>
                   <th className="py-3.5 px-4 sm:px-5">კლასი</th>
@@ -705,7 +705,7 @@ export function TeacherPage() {
                   <th className="py-3.5 px-4 sm:px-5 text-right">ქვიზები</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(100,130,255,0.12)]">
+              <tbody className="divide-y divide-line">
                 {filteredStudents.map((student, idx) => (
                   <motion.tr
                     key={student.id}
@@ -716,24 +716,24 @@ export function TeacherPage() {
                       delay: Math.min(idx * 0.02, 0.3),
                       ease: ASTRO_EASE,
                     }}
-                    className="hover:bg-[#0A1022]/60 transition-colors"
+                    className="hover:bg-panel/60 transition-colors"
                   >
-                    <td className="py-3.5 px-4 sm:px-5 text-sm font-semibold text-[#A4AEC4] tabular-nums">
+                    <td className="py-3.5 px-4 sm:px-5 text-sm font-semibold text-mute tabular-nums">
                       #{idx + 1}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-5 text-sm sm:text-base font-medium text-[#F5F7FF]">
+                    <td className="py-3.5 px-4 sm:px-5 text-sm sm:text-base font-medium text-ink">
                       {student.displayName}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-5 text-xs font-mono text-[#A4AEC4]">
+                    <td className="py-3.5 px-4 sm:px-5 text-xs text-mute">
                       {student.classroomCode || 'არაა მიბმული'}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm text-[#A4AEC4] tabular-nums">
+                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm text-mute tabular-nums">
                       {student.level}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm font-semibold text-[#3478F6] tabular-nums">
+                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm font-semibold text-link tabular-nums">
                       {student.xp}
                     </td>
-                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm text-[#F5F7FF] tabular-nums">
+                    <td className="py-3.5 px-4 sm:px-5 text-right text-sm text-ink tabular-nums">
                       {student.completedCount} / 10
                     </td>
                   </motion.tr>

@@ -73,10 +73,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: ASTRO_EASE }}
-            className="relative w-full max-w-xl bg-[#0D152B] border border-[rgba(100,130,255,0.28)] rounded-[8px] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-2xl bg-bg border border-line rounded-[2rem] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[rgba(100,130,255,0.18)]">
-              <Search className="w-5 h-5 text-[#3478F6] shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-3 pl-6 pr-3 py-3 border-b border-line">
+              <Search className="w-5 h-5 text-link shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -84,13 +84,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="მოძებნე გაკვეთილი (მაგ. მარსი, გალაქტიკები, შავი ხვრელები)..."
                 aria-label="მოძებნე გაკვეთილი"
-                className="w-full bg-transparent text-sm sm:text-base text-[#F5F7FF] placeholder-[#A4AEC4]/70 focus:outline-none"
+                className="w-full bg-transparent text-sm sm:text-base text-ink placeholder-mute focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="ძიების დახურვა"
-                className="w-9 h-9 inline-flex items-center justify-center rounded-[6px] text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0A1022] cursor-pointer shrink-0"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-xl text-mute hover:text-ink hover:bg-panel cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -99,8 +99,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             <div className="max-h-[60vh] overflow-y-auto p-3 space-y-1.5">
               {results.length === 0 ? (
                 <div className="py-10 text-center space-y-1.5">
-                  <p className="text-sm font-medium text-[#F5F7FF]">შედეგი ვერ მოიძებნა</p>
-                  <p className="text-xs text-[#A4AEC4]">
+                  <p className="text-sm font-medium text-ink">შედეგი ვერ მოიძებნა</p>
+                  <p className="text-xs text-mute">
                     სცადე სხვა საძიებო სიტყვა ასტრონომიის კურსებიდან.
                   </p>
                 </div>
@@ -110,21 +110,21 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                     key={topic.id}
                     type="button"
                     onClick={() => handleSelect(topic.id)}
-                    className="w-full flex items-center gap-3.5 p-2.5 rounded-[6px] hover:bg-[#0A1022] text-left transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]"
+                    className="w-full flex items-center gap-3.5 p-3 rounded-2xl hover:bg-card text-left transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     <SpaceImage
                       src={topic.image}
                       alt={topic.title}
-                      className="w-16 h-11 rounded-[6px] shrink-0 border border-[rgba(100,130,255,0.18)]"
+                      className="w-20 h-14 rounded-xl shrink-0"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-[#F5F7FF] truncate">
+                      <p className="text-base font-semibold text-ink truncate">
                         {topic.title}
                       </p>
-                      <p className="text-xs text-[#A4AEC4] truncate">{topic.description}</p>
+                      <p className="text-xs text-mute truncate">{topic.description}</p>
                     </div>
                     <ArrowRight
-                      className="w-4 h-4 text-[#A4AEC4] group-hover:text-[#3478F6] group-hover:translate-x-0.5 shrink-0 transition-all"
+                      className="w-4 h-4 text-mute group-hover:text-link group-hover:translate-x-0.5 shrink-0 transition-all"
                       aria-hidden="true"
                     />
                   </button>

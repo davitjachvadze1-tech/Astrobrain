@@ -228,11 +228,11 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
   }, [pan.x, pan.y, selectedConstellation, zoom]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Control Toolbar */}
-      <div className="astro-surface p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div
-          className="flex flex-wrap items-center gap-1.5"
+          className="strip flex items-center gap-2 overflow-x-auto"
           role="group"
           aria-label="ცის სეზონის ფილტრი"
         >
@@ -244,10 +244,10 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                 type="button"
                 onClick={() => setSeasonFilter(filter.id)}
                 className={cn(
-                  'h-9 px-3 rounded-[6px] text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]',
+                  'h-11 px-5 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   active
-                    ? 'bg-[#3478F6] text-white'
-                    : 'bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF]'
+                    ? 'bg-brand text-white'
+                    : 'bg-raise text-ink hover:bg-card'
                 )}
               >
                 {filter.label}
@@ -263,13 +263,13 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               onClick={() => setShowLines((v) => !v)}
               aria-pressed={showLines}
               className={cn(
-                'h-9 px-2.5 rounded-[6px] border text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                'h-11 px-4 rounded-full border text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
                 showLines
-                  ? 'bg-[#3478F6]/15 border-[#3478F6]/50 text-[#F5F7FF]'
-                  : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)] text-[#A4AEC4]'
+                  ? 'bg-raise border-brand text-ink'
+                  : 'bg-card border-transparent text-mute'
               )}
             >
-              {showLines ? <Eye className="w-3.5 h-3.5 text-[#3478F6]" /> : <EyeOff className="w-3.5 h-3.5" />}
+              {showLines ? <Eye className="w-4 h-4 text-link" /> : <EyeOff className="w-4 h-4" />}
               <span>ხაზები</span>
             </button>
 
@@ -278,13 +278,13 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               onClick={() => setShowLabels((v) => !v)}
               aria-pressed={showLabels}
               className={cn(
-                'h-9 px-2.5 rounded-[6px] border text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                'h-11 px-4 rounded-full border text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
                 showLabels
-                  ? 'bg-[#3478F6]/15 border-[#3478F6]/50 text-[#F5F7FF]'
-                  : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)] text-[#A4AEC4]'
+                  ? 'bg-raise border-brand text-ink'
+                  : 'bg-card border-transparent text-mute'
               )}
             >
-              <Compass className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+              <Compass className="w-4 h-4 text-link" aria-hidden="true" />
               <span>სახელები</span>
             </button>
 
@@ -293,28 +293,28 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               onClick={() => setShowGrid((v) => !v)}
               aria-pressed={showGrid}
               className={cn(
-                'h-9 px-2.5 rounded-[6px] border text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                'h-11 px-4 rounded-full border text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer',
                 showGrid
-                  ? 'bg-[#3478F6]/15 border-[#3478F6]/50 text-[#F5F7FF]'
-                  : 'bg-[#0A1022] border-[rgba(100,130,255,0.18)] text-[#A4AEC4]'
+                  ? 'bg-raise border-brand text-ink'
+                  : 'bg-card border-transparent text-mute'
               )}
             >
-              <Grid className="w-3.5 h-3.5 text-[#3478F6]" aria-hidden="true" />
+              <Grid className="w-4 h-4 text-link" aria-hidden="true" />
               <span>ბადე</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-1 border-l border-[rgba(100,130,255,0.18)] pl-2">
+          <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => handleZoomChange(-0.25)}
               disabled={zoom <= 1}
               aria-label="დაპატარავება"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF] disabled:opacity-40 cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-raise text-ink disabled:opacity-40 cursor-pointer"
             >
-              <Minus className="w-3.5 h-3.5" />
+              <Minus className="w-4 h-4" />
             </button>
-            <span className="w-12 text-center text-xs font-mono tabular-nums text-[#F5F7FF]">
+            <span className="w-12 text-center text-xs tabular-nums text-ink">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -322,17 +322,17 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               onClick={() => handleZoomChange(0.25)}
               disabled={zoom >= 2.2}
               aria-label="გადიდება"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF] disabled:opacity-40 cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-raise text-ink disabled:opacity-40 cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={handleResetView}
               aria-label="საწყისი ხედის დაბრუნება"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF] cursor-pointer"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full bg-raise text-ink cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -342,15 +342,15 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
       <div
         ref={stageRef}
         className={cn(
-          'relative w-full overflow-hidden rounded-[8px] border border-[rgba(100,130,255,0.24)] bg-[#040714] select-none shadow-2xl',
-          compact ? 'h-[430px] sm:h-[520px]' : 'h-[450px] sm:h-[560px] lg:h-[620px]'
+          'theme-dark relative w-full overflow-hidden rounded-[2rem] border border-line bg-[#040714] select-none',
+          compact ? 'h-[430px] sm:h-[600px]' : 'h-[450px] sm:h-[600px] lg:h-[720px]'
         )}
       >
-        <div className="pointer-events-none absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded-[6px] bg-[#050816]/85 backdrop-blur-sm border border-[rgba(100,130,255,0.18)] text-[#A4AEC4]">
+        <div className="pointer-events-none absolute top-5 left-5 right-5 z-10 flex items-center justify-between gap-2 text-xs">
+          <span className="px-3.5 py-1.5 rounded-2xl bg-bg/80 text-ink/85">
             დააჭირე თანავარსკვლავედს ფაქტებისა და მითოლოგიის სანახავად
           </span>
-          <span className="px-2.5 py-1 rounded-[6px] bg-[#050816]/85 backdrop-blur-sm border border-[rgba(100,130,255,0.18)] text-[#F5F7FF] font-mono tabular-nums shrink-0">
+          <span className="px-3.5 py-1.5 rounded-full bg-bg/80 text-ink tabular-nums shrink-0">
             {exploredIds.length} / {CONSTELLATIONS.length}
           </span>
         </div>
@@ -571,7 +571,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                             y={star.y + 3}
                             fill="#CFE0FF"
                             fontSize={10 / Math.sqrt(zoom)}
-                            fontFamily="'Noto Sans Georgian', sans-serif"
+                            fontFamily="'Google Sans', 'Noto Sans Georgian', sans-serif"
                           >
                             {star.name}
                           </text>
@@ -595,7 +595,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                       }
                       fontSize={(isHighlighted ? 14 : 12.5) / Math.sqrt(zoom)}
                       fontWeight={isHighlighted ? 600 : 500}
-                      fontFamily="'Noto Sans Georgian', sans-serif"
+                      fontFamily="'Google Sans', 'Noto Sans Georgian', sans-serif"
                     >
                       {con.nameKa}
                     </text>
@@ -618,9 +618,9 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
               className={cn(
-                'hidden sm:flex flex-col absolute z-20 w-[340px] md:w-[375px] max-h-[82%] bg-[#0D152B]/96 backdrop-blur-md border border-[rgba(100,130,255,0.34)] rounded-[8px] shadow-2xl overflow-hidden',
-                popupPlacement.placeTop ? 'bottom-4' : 'top-14',
-                popupPlacement.placeRight ? 'right-4' : 'left-4'
+                'hidden sm:flex flex-col absolute z-20 w-[350px] md:w-[400px] max-h-[88%] bg-card rounded-3xl overflow-hidden',
+                popupPlacement.placeTop ? 'bottom-5' : 'top-5',
+                popupPlacement.placeRight ? 'right-5' : 'left-5'
               )}
             >
               <ConstellationPopupContent
@@ -646,7 +646,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.2, ease: ASTRO_EASE }}
-            className="sm:hidden astro-surface border-[rgba(100,130,255,0.34)] overflow-hidden"
+            className="sm:hidden astro-surface border-line overflow-hidden"
           >
             <ConstellationPopupContent
               constellation={selectedConstellation}
@@ -661,10 +661,8 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
 
       {/* Quick Constellation Index Strip */}
       <div className="space-y-2">
-        <p className="text-xs font-medium text-[#A4AEC4]">
-          თანავარსკვლავედების სწრაფი არჩევა
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <p className="sr-only">თანავარსკვლავედების სწრაფი არჩევა</p>
+        <div className="strip flex gap-2 overflow-x-auto pb-1">
           {visibleConstellations.map((con) => {
             const active = selectedId === con.id;
             const explored = exploredIds.includes(con.id);
@@ -674,19 +672,19 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                 type="button"
                 onClick={() => selectConstellation(con)}
                 className={cn(
-                  'h-10 px-3 rounded-[6px] border text-xs font-medium flex items-center justify-between gap-1.5 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3478F6]',
+                  'h-11 px-5 rounded-full border text-sm font-semibold shrink-0 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
                   active
-                    ? 'bg-[#3478F6] border-[#3478F6] text-white'
+                    ? 'bg-brand border-brand text-white'
                     : explored
-                    ? 'bg-[#0D152B] border-[#3478F6]/45 text-[#F5F7FF] hover:border-[#3478F6]'
-                    : 'bg-[#0D152B] border-[rgba(100,130,255,0.18)] text-[#A4AEC4] hover:text-[#F5F7FF]'
+                    ? 'bg-raise border-brand/60 text-ink hover:border-brand'
+                    : 'bg-raise border-transparent text-ink hover:border-brand'
                 )}
               >
                 <span className="truncate">{con.nameKa}</span>
                 <span
                   className={cn(
-                    'text-[10px] font-mono shrink-0',
-                    active ? 'text-white/85' : 'text-[#A4AEC4]'
+                    'text-xs shrink-0',
+                    active ? 'text-white/85' : 'text-mute'
                   )}
                 >
                   {con.abbreviation}
@@ -723,14 +721,14 @@ function ConstellationPopupContent({
 
   return (
     <>
-      <div className="px-4 py-3.5 bg-[#0A1022] border-b border-[rgba(100,130,255,0.18)] flex items-start justify-between gap-3">
+      <div className="px-6 pt-6 pb-1 flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#3478F6] font-medium">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-link font-medium">
             <span>{constellation.nameLat}</span>
-            <span aria-hidden="true" className="text-[#A4AEC4]">·</span>
-            <span className="text-[#A4AEC4]">{constellation.seasonLabel}</span>
+            <span aria-hidden="true" className="text-mute">·</span>
+            <span className="text-mute">{constellation.seasonLabel}</span>
           </div>
-          <h3 className="text-lg font-bold text-[#F5F7FF] truncate">
+          <h3 className="text-3xl leading-tight font-semibold truncate">
             {constellation.nameKa}
           </h3>
         </div>
@@ -739,37 +737,37 @@ function ConstellationPopupContent({
           type="button"
           onClick={onClose}
           aria-label="ბარათის დახურვა"
-          className="w-8 h-8 inline-flex items-center justify-center rounded-[6px] text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B] shrink-0 cursor-pointer"
+          className="w-11 h-11 inline-flex items-center justify-center rounded-xl text-mute hover:text-ink hover:bg-card shrink-0 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="p-4 space-y-3.5 overflow-y-auto">
-        <p className="text-xs sm:text-sm text-[#A4AEC4] leading-relaxed">
+      <div className="px-6 py-4 space-y-4 overflow-y-auto">
+        <p className="text-sm text-mute leading-relaxed">
           {constellation.summary}
         </p>
 
-        <div className="text-xs text-[#F5F7FF] bg-[#0A1022] border border-[rgba(100,130,255,0.16)] rounded-[6px] p-2.5 space-y-1">
+        <div className="text-xs space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[#A4AEC4]">უკაშკაშესი ვარსკვლავი</span>
+            <span className="text-mute">უკაშკაშესი ვარსკვლავი</span>
             <span className="font-medium tabular-nums">{constellation.brightestStar}</span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[#A4AEC4]">მანძილი</span>
+            <span className="text-mute">მანძილი</span>
             <span className="font-medium tabular-nums">{constellation.distanceNote}</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-[6px] bg-[#0A1022] border border-[rgba(100,130,255,0.18)]">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-raise">
           <button
             type="button"
             onClick={() => setTab('facts')}
             className={cn(
-              'h-8 rounded-[5px] text-xs font-medium transition-colors cursor-pointer',
+              'h-10 rounded-full text-sm font-semibold transition-colors cursor-pointer',
               tab === 'facts'
-                ? 'bg-[#3478F6] text-white'
-                : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+                ? 'bg-brand text-white'
+                : 'text-mute hover:text-ink'
             )}
           >
             ფაქტები
@@ -778,10 +776,10 @@ function ConstellationPopupContent({
             type="button"
             onClick={() => setTab('mythology')}
             className={cn(
-              'h-8 rounded-[5px] text-xs font-medium transition-colors cursor-pointer',
+              'h-10 rounded-full text-sm font-semibold transition-colors cursor-pointer',
               tab === 'mythology'
-                ? 'bg-[#3478F6] text-white'
-                : 'text-[#A4AEC4] hover:text-[#F5F7FF]'
+                ? 'bg-brand text-white'
+                : 'text-mute hover:text-ink'
             )}
           >
             მითოლოგია
@@ -797,16 +795,16 @@ function ConstellationPopupContent({
             transition={{ duration: 0.16, ease: ASTRO_EASE }}
           >
             {tab === 'facts' ? (
-              <ul className="space-y-2 text-xs sm:text-sm text-[#F5F7FF] leading-relaxed">
+              <ul className="space-y-2 text-sm text-ink leading-relaxed">
                 {constellation.facts.map((fact, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#3478F6] font-semibold shrink-0" aria-hidden="true">•</span>
+                    <span className="text-link font-semibold shrink-0" aria-hidden="true">•</span>
                     <span>{fact}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-xs sm:text-sm text-[#F5F7FF] leading-relaxed">
+              <p className="text-sm text-ink leading-relaxed">
                 {constellation.mythology}
               </p>
             )}
@@ -814,22 +812,22 @@ function ConstellationPopupContent({
         </AnimatePresence>
       </div>
 
-      <div className="px-4 py-2.5 bg-[#0A1022] border-t border-[rgba(100,130,255,0.18)] flex items-center justify-between gap-2">
+      <div className="px-4 py-3 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={onPrev}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-[6px] text-xs font-medium text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 h-11 px-2.5 rounded-xl text-xs font-medium text-mute hover:text-ink hover:bg-card transition-colors cursor-pointer"
         >
-          <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           <span>წინა</span>
         </button>
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-[6px] text-xs font-medium text-[#A4AEC4] hover:text-[#F5F7FF] hover:bg-[#0D152B] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 h-11 px-2.5 rounded-xl text-xs font-medium text-mute hover:text-ink hover:bg-card transition-colors cursor-pointer"
         >
           <span>შემდეგი</span>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
     </>
