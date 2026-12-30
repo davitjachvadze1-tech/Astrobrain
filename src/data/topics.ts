@@ -17,7 +17,7 @@ export interface LessonTopic {
   flashcards: LessonFlashcard[];
 }
 
-export const HERO_EARTH_IMAGE = '/img/hero-earth-sunrise.webp';
+export const HERO_EARTH_IMAGE = '/img/hero-earth.webp';
 export const CATEGORY_JUPITER_IMAGE = '/img/category-jupiter.webp';
 export const CATEGORY_ARMSTRONG_IMAGE = '/assets/aistudio/464436main_S69-31741_full-scaled_5fb6fa21.webp';
 export const CATEGORY_TELESCOPE_IMAGE = '/img/category-telescope.webp';
@@ -32,7 +32,7 @@ export const FUN_FACTS = [
   {
     id: 'fact-silence',
     title: 'კოსმოსში სრული სიჩუმეა · ხმა არ ვრცელდება',
-    image: '/img/fact-silence.webp',
+    image: '/img/silence.webp',
     alt: 'ღრმა კოსმოსის სიჩუმე და ვარსკვლავები',
   },
   {
@@ -58,7 +58,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'შეისწავლე კოსმოსის საიდუმლოებები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/img/topic-solar-system.webp',
+    image: '/img/solar-system.webp',
     content: [
       'მზის სისტემა შედგება მზისგან და მის გარშემო მოძრავი რვა პლანეტისგან, თითოეულს თავისი უნიკალური მახასიათებლები აქვს. მზე არის ვარსკვლავი, რომელიც ჩვენი სისტემის ცენტრში მდებარეობს და მისი მასა მთელი სისტემის 99.8%-ს შეადგენს.',
       'პლანეტები იყოფა ორ ჯგუფად: კლდოვანი პლანეტები (მერკური, ვენერა, დედამიწა, მარსი) და გიგანტური პლანეტები (იუპიტერი, სატურნი, ურანი, ნეპტუნი). თითოეულ პლანეტას აქვს საკუთარი თვისებები და ატმოსფერო.',
@@ -106,7 +106,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'გაემგზავრე ვარსკვლავთა სამყაროში',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/img/home-hero-galaxy.webp',
+    image: '/img/galaxy-card.webp',
     content: [
       'გალაქტიკა არის ვარსკვლავების, გაზისა და მტვრის უზარმაზარი კოლექცია, რომელსაც გრავიტაცია აკავშირებს. ჩვენი გალაქტიკა, ირმის ნახტომი, დაახლოებით 200-დან 400 მილიარდამდე ვარსკვლავს შეიცავს.',
       'გალაქტიკები შეიძლება იყოს სპირალური, ელიფსური ან არარეგულარული. ანდრომედას გალაქტიკა ჩვენი უახლოესი დიდი მეზობელია და დაახლოებით 4.5 მილიარდ წელიწადში ირმის ნახტომს შეერწყმება.',
@@ -178,7 +178,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'ადამიანის მოგზაურობა კოსმოსში',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/img/home-hero-station.webp',
+    image: '/img/station-card.webp',
     content: [
       'კოსმოსური ეპოქა დაიწყო 1957 წელს, როდესაც საბჭოთა კავშირმა გაუშვა პირველი ხელოვნური თანამგზავრი „სპუტნიკ-1“. მას შემდეგ კაცობრიობამ ასტრონომიასა და კოსმონავტიკაში უზარმაზარ წარმატებებს მიაღწია.',
       '1961 წელს იური გაგარინი გახდა პირველი ადამიანი კოსმოსში, ხოლო 1969 წელს ნილ არმსტრონგმა პირველად დადგა ფეხი მთვარეზე. დღეს საერთაშორისო კოსმოსური სადგური (ISS) მუდმივად დაკომპლექტებულია ასტრონავტებით.',

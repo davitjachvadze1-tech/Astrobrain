@@ -17,28 +17,28 @@ import { cn } from '../lib/utils';
 
 const HERO_SLIDES = [
   {
-    id: 'station',
-    image: '/img/home-hero-station.webp',
-    alt: 'ორბიტული კოსმოსური სადგური დედამიწის ჰორიზონტზე',
-    objectPosition: 'right center',
+    id: 'astronaut',
+    image: '/img/hero-astronaut.webp',
+    alt: 'ასტრონავტი ღია კოსმოსში დედამიწის თავზე',
+    objectPosition: '84% center',
   },
   {
     id: 'earth',
     image: HERO_EARTH_IMAGE,
-    alt: 'დედამიწის ჰორიზონტი მზის ამოსვლისას კოსმოსიდან',
-    objectPosition: 'right center',
+    alt: 'დედამიწის ჰორიზონტი ორბიტიდან',
+    objectPosition: '72% center',
   },
   {
-    id: 'galaxy',
-    image: '/img/home-hero-galaxy.webp',
-    alt: 'სპირალური გალაქტიკა ღრმა კოსმოსში',
-    objectPosition: 'right center',
+    id: 'station',
+    image: '/img/hero-station.webp',
+    alt: 'საერთაშორისო კოსმოსური სადგური ღამის დედამიწის თავზე',
+    objectPosition: '84% center',
   },
   {
-    id: 'blackhole',
-    image: '/img/home-course-blackhole.webp',
-    alt: 'სუპერმასიური შავი ხვრელი და გრავიტაციული აკრეციული დისკი',
-    objectPosition: 'center center',
+    id: 'saturn',
+    image: '/img/hero-saturn.webp',
+    alt: 'სატურნი და მისი რგოლები',
+    objectPosition: '80% center',
   },
 ];
 
@@ -47,45 +47,48 @@ const FEATURE_CARDS = [
     title: 'VR თამაში',
     description: 'შეიგრძენი კოსმოსი ვირტუალურ რეალობაში',
     to: '/vr-gallery',
-    image: '/img/home-card-vr.webp',
+    image: '/img/vr-student.webp',
+    objectPosition: '38% 30%',
   },
   {
     title: 'სასწავლო კურსები',
     description: 'აღმოაჩინე პლანეტები, გალაქტიკები და შავი ხვრელები',
     to: '/learn',
-    image: '/img/topic-exoplanets.webp',
+    image: HERO_EARTH_IMAGE,
+    objectPosition: '60% center',
   },
   {
     title: 'კოსმოსის ცოდნა',
     description: 'შეამოწმე ცოდნა ქვიზებით და ცის რუკით',
     to: '/quiz',
-    image: '/img/home-hero-galaxy.webp',
+    image: '/img/galaxy-card.webp',
+    objectPosition: 'center',
   },
 ];
 
 const POPULAR_COURSES = [
   {
     id: 'solar-system',
-    objectPosition: '80% center',
+    objectPosition: '91% center',
     title: 'მზის სისტემა',
     description: 'რვა პლანეტა, მზის როლი, გრავიტაცია და კოსმოსური ორბიტები',
-    image: HERO_EARTH_IMAGE,
+    image: '/img/solar-system.webp',
     duration: '5 წთ',
   },
   {
     id: 'space-exploration',
-    objectPosition: '86% center',
+    objectPosition: '40% center',
     title: 'ორბიტული სადგურები',
     description: 'სპუტნიკიდან აპოლომდე და თანამედროვე კოსმოსურ მისიებამდე',
-    image: '/img/home-hero-station.webp',
+    image: '/img/station-card.webp',
     duration: '5 წთ',
   },
   {
     id: 'galaxies',
-    objectPosition: '72% center',
+    objectPosition: 'center',
     title: 'გალაქტიკების სამყარო',
     description: 'ირმის ნახტომი, სპირალური გალაქტიკები და ვარსკვლავთგროვები',
-    image: '/img/home-hero-galaxy.webp',
+    image: '/img/galaxy-card.webp',
     duration: '5 წთ',
   },
   {
@@ -205,7 +208,7 @@ export function HomePage() {
               key={currentSlide.id}
               src={currentSlide.image}
               alt={currentSlide.alt}
-              srcSet={`${smallImage(currentSlide.image)} 720w, ${currentSlide.image} 1376w`}
+              srcSet={`${smallImage(currentSlide.image)} 720w, ${currentSlide.image} 1920w`}
               sizes="100vw"
               decoding="async"
               loading="eager"
@@ -221,7 +224,7 @@ export function HomePage() {
           </AnimatePresence>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-bg/90 to-bg/25 sm:bg-gradient-to-r sm:from-bg/80 sm:to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-bg via-bg/65 to-transparent sm:bg-gradient-to-r sm:from-bg/80 sm:via-bg/30 sm:to-transparent"
           />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
 
@@ -289,6 +292,7 @@ export function HomePage() {
                 <SpaceImage
                   src={card.image}
                   alt=""
+                  objectPosition={card.objectPosition}
                   priority
                   className="w-28 h-26 rounded-2xl shrink-0"
                   imgClassName="group-hover:scale-[1.04] transition-transform duration-500"
@@ -330,11 +334,11 @@ export function HomePage() {
           <Link to="/solar-system" className={CARD_LINK}>
             <PhotoCard
               large
-              image="/img/topic-exoplanets.webp"
+              image="/img/hero-saturn.webp"
               alt=""
               title="3D მზის სისტემა"
               text="დაათვალიერე პლანეტები, სატურნის რგოლები და ასტეროიდთა სარტყელი ინტერაქტიულ 3D სივრცეში."
-              objectPosition="32% center"
+              objectPosition="right center"
               className="min-h-[290px] sm:min-h-[420px]"
             />
           </Link>
