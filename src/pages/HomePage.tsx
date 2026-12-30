@@ -195,12 +195,11 @@ export function HomePage() {
     <div>
       {/* Hero */}
       <section
-        className="px-2 sm:px-4"
         aria-label="AstroBrain"
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
       >
-        <div className="theme-dark relative min-h-[520px] lg:min-h-[min(620px,calc(100vh-9rem))] flex items-end overflow-hidden rounded-[2rem] bg-bg">
+        <div className="theme-dark relative min-h-[620px] lg:min-h-[min(760px,calc(100vh-5rem))] flex items-end overflow-hidden rounded-b-[2rem] bg-bg">
           <AnimatePresence mode="sync">
             <motion.img
               key={currentSlide.id}
@@ -224,8 +223,9 @@ export function HomePage() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-bg/90 to-bg/25 sm:bg-gradient-to-r sm:from-bg/80 sm:to-transparent"
           />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
 
-          <div className="relative w-full px-5 sm:px-10 lg:px-12 py-8 sm:py-12 lg:py-14">
+          <div className="wrap relative pt-28 pb-8 sm:pb-12 lg:pb-16">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -233,7 +233,7 @@ export function HomePage() {
             >
               <h1 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
                 <span className="block">აღმოაჩინე</span>
-                <span className="block">კოსმოსი</span>
+                <span className="block text-brand">კოსმოსი.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink/90">
                 AstroBrain აერთიანებს ასტრონომიის გაკვეთილებს, ინტერაქტიულ ქვიზებს, ცის რუკასა და ვირტუალური რეალობის მისიებს.

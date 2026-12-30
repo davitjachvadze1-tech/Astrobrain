@@ -69,6 +69,16 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // On the home page the bar is see-through glass while it lies over the hero photo.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const overHero = location.pathname === '/' && !scrolled;
+
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
     return location.pathname.startsWith(path);
@@ -85,8 +95,13 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-bg">
-        <div className="wrap h-full flex items-center justify-between gap-4">
+      <header className="fixed top-2 sm:top-4 inset-x-0 z-40 px-2 sm:px-4 pointer-events-none">
+        <div
+          className={cn(
+            'pointer-events-auto mx-auto max-w-[1400px] h-16 lg:h-[76px] pl-4 pr-2.5 sm:px-6 flex items-center justify-between gap-4 rounded-[1.5rem] border transition-colors duration-200',
+            overHero ? 'theme-dark bg-panel/55 border-brand/35' : 'bg-bg border-line'
+          )}
+        >
           {/* Left: Brand */}
           <Link
             to="/"
@@ -109,8 +124,8 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'relative px-2.5 py-2.5 text-sm whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
-                    active ? 'font-semibold text-ink' : 'text-mute hover:text-ink'
+                    'relative px-3 py-2.5 text-sm font-semibold whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                    active ? 'text-ink' : 'text-ink/80 hover:text-ink'
                   )}
                 >
                   {active && (

@@ -7,6 +7,7 @@ import { ASTRO_EASE } from './components/MotionPrimitives';
 import { Navbar } from './components/Navbar';
 import { SearchModal } from './components/SearchModal';
 import { SpaceGuideChat } from './components/SpaceGuideChat';
+import { cn } from './lib/utils';
 import { AstroProvider } from './context/AstroContext';
 import { HomePage } from './pages/HomePage';
 
@@ -67,7 +68,7 @@ function AppShell() {
       <ScrollToTop />
       {!isAuthRoute && <Navbar onOpenSearch={() => setSearchOpen(true)} />}
 
-      <main className={isAuthRoute ? 'flex-1' : 'flex-1 pt-16'}>
+      <main className={isAuthRoute ? 'flex-1' : cn('flex-1', location.pathname !== '/' && 'pt-20 lg:pt-24')}>
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

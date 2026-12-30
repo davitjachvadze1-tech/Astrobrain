@@ -92,6 +92,7 @@
     font-family: var(--font-sans);
     font-size: 93.75%;
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
