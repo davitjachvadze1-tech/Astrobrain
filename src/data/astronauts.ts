@@ -77,7 +77,7 @@ export const ASTRONAUTS: AstronautProfile[] = [
     country: 'საბჭოთა კავშირი',
     mission: 'ვოსტოკ-6',
     duration: '2 დღე 22 საათი',
-    image: '/assets/aistudio/dfdsf_635ed662.jpg',
+    image: '/img/tereshkova.webp',
     objectPosition: '52% 20%',
     biography: [
       'ვალენტინა ვლადიმერის ასული ტერეშკოვა დაიბადა 1937 წლის 6 მარტს რუსეთში. ის გახდა პირველი ქალი კოსმოსში და ერთადერთი ქალი, რომელმაც მარტომ იმოგზაურა კოსმოსში.',

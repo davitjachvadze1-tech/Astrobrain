@@ -70,7 +70,7 @@
 
   --font-sans: 'Google Sans', 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
 
-  --text-xs: 0.875rem;
+  --text-xs: 0.9rem;
   --text-xs--line-height: 1.45;
   --text-sm: 1rem;
   --text-sm--line-height: 1.5;
@@ -81,10 +81,16 @@
 }
 
 @layer base {
+  /* Overall scale: everything sized in rem follows this one number */
+  @media (min-width: 1024px) {
+    html { font-size: 90% !important; }
+  }
+
   html {
     background-color: var(--c-bg);
     color: var(--c-ink);
     font-family: var(--font-sans);
+    font-size: 93.75%;
     scroll-behavior: smooth;
   }
 
@@ -105,20 +111,20 @@
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1320px;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
   }
 
   .title-xl {
-    font-size: clamp(2.375rem, 5vw, 4.5rem);
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
     line-height: 1.06;
     font-weight: 600;
     letter-spacing: -0.03em;
   }
 
   .title-lg {
-    font-size: clamp(1.875rem, 3.3vw, 3rem);
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
     line-height: 1.14;
     font-weight: 600;
     letter-spacing: -0.025em;
@@ -129,8 +135,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.625rem;
-    min-height: 3.25rem;
-    padding: 0.75rem 1.625rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.5rem;
     border-radius: 999px;
     font-size: 1.0625rem;
     font-weight: 600;
@@ -148,7 +154,7 @@
   .astro-surface-secondary {
     background-color: var(--c-card);
     border: 1px solid transparent;
-    border-radius: 1.75rem;
+    border-radius: 1.5rem;
   }
 
   .astro-card-hover {
@@ -183,28 +189,9 @@
   background-color: rgba(52, 120, 246, 0.35);
 }
 
-@keyframes astroOrbitSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes astroStarTwinkle {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.9; }
-}
-
-.astro-orbit-spin { animation: astroOrbitSpin 48s linear infinite; }
-.astro-orbit-spin-reverse { animation: astroOrbitSpin 64s linear infinite reverse; }
-.astro-twinkle-a { animation: astroStarTwinkle 4.5s ease-in-out infinite; }
-.astro-twinkle-b { animation: astroStarTwinkle 6.2s ease-in-out 1.4s infinite; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .astro-card-hover,
-  .astro-orbit-spin,
-  .astro-orbit-spin-reverse,
-  .astro-twinkle-a,
-  .astro-twinkle-b,
   img {
     transition: none !important;
     transform: none !important;

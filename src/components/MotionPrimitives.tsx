@@ -12,7 +12,7 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export function Reveal({
   children,
   delay = 0,
-  y = 18,
+  y = 10,
   className,
   ...rest
 }: RevealProps) {
@@ -21,7 +21,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.48, delay, ease: ASTRO_EASE }}
+      transition={{ duration: 0.3, delay, ease: ASTRO_EASE }}
       className={className}
       {...rest}
     >
@@ -44,7 +44,7 @@ export function StaggerGrid({ children, className, ...rest }: StaggerGridProps) 
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.055,
+            staggerChildren: 0.03,
           },
         },
       }}
@@ -64,11 +64,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.42, ease: ASTRO_EASE },
+          transition: { duration: 0.3, ease: ASTRO_EASE },
         },
       }}
       className={className}

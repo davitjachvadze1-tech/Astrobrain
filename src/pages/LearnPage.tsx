@@ -469,6 +469,7 @@ export function LearnPage() {
                     src={topic.image}
                     alt=""
                     priority={topic.number <= 3}
+                    sizes={isLead ? '100vw' : undefined}
                     className={cn(
                       'w-full rounded-[1.75rem]',
                       isLead ? 'aspect-[16/10] lg:aspect-[2.6/1]' : 'aspect-[16/10]'
@@ -516,7 +517,7 @@ export function LearnPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="fixed inset-0 bg-black/75 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/80"
               onClick={closeModal}
               aria-hidden="true"
             />
@@ -527,7 +528,7 @@ export function LearnPage() {
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
               className="relative w-[95vw] max-w-[860px] max-h-[90vh] overflow-y-auto bg-bg border border-line rounded-[2rem] shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-bg/95 backdrop-blur-sm">
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-bg">
                 <div className="min-w-0">
                   <p className="text-xs text-link font-medium tabular-nums">
                     გაკვეთილი {String(activeTopic.number).padStart(2, '0')} · {activeTopic.durationLabel} · მაქსიმუმ {activeTopic.maxXp} XP
@@ -619,7 +620,8 @@ export function LearnPage() {
                     <SpaceImage
                       src={activeTopic.image}
                       alt={activeTopic.title}
-                      className="aspect-video w-full rounded-3xl"
+                      sizes="(min-width: 900px) 800px, 95vw"
+                  className="aspect-video w-full rounded-3xl"
                     />
 
                     <div className="space-y-5 text-lg sm:text-xl leading-relaxed">

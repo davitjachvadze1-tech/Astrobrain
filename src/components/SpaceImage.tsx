@@ -9,6 +9,13 @@ interface SpaceImageProps {
   imgClassName?: string;
   objectPosition?: string;
   priority?: boolean;
+  /** CSS width of the image, for picking the right file. */
+  sizes?: string;
+}
+
+/** Our own photos have a 720px copy next to the full one, so cards never load the big file. */
+export function smallImage(src: string) {
+  return src.startsWith('/img/') ? src.replace(/\.webp$/, '-sm.webp') : undefined;
 }
 
 export function SpaceImage({
@@ -18,7 +25,9 @@ export function SpaceImage({
   imgClassName,
   objectPosition = 'center',
   priority = false,
+  sizes = '(min-width: 1024px) 380px, 90vw',
 }: SpaceImageProps) {
+  const small = smallImage(src);
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
@@ -39,6 +48,9 @@ export function SpaceImage({
     <div className={cn('overflow-hidden bg-panel', className)}>
       <img
         src={src}
+        srcSet={small ? `${small} 720w, ${src} 1376w` : undefined}
+        sizes={small ? sizes : undefined}
+        decoding="async"
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}

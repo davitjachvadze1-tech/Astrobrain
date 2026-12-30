@@ -21,7 +21,7 @@ export const VR_MISSIONS: VrMission[] = [
       'ოლიმპუს მონსის დათვალიერება',
     ],
     requiredXp: 0,
-    image: '/assets/aistudio/Screen_Shot_2024-10-24_at_12.00.58_AM_0e4691a5.png',
+    image: '/img/vr-mars.webp',
   },
   {
     id: 'mission-2',
@@ -35,7 +35,7 @@ export const VR_MISSIONS: VrMission[] = [
       'ბაზის დაარსება',
     ],
     requiredXp: 50,
-    image: '/assets/aistudio/photo3_4d50397e.png',
+    image: '/img/photo3.webp',
   },
   {
     id: 'mission-3',
@@ -49,7 +49,7 @@ export const VR_MISSIONS: VrMission[] = [
       'რადარული დაკვირვებების ჩატარება',
     ],
     requiredXp: 100,
-    image: '/assets/aistudio/photo6_e952b4d3.png',
+    image: '/img/photo6.webp',
   },
   {
     id: 'mission-4',
@@ -63,7 +63,7 @@ export const VR_MISSIONS: VrMission[] = [
       'კულტურული გაცვლა',
     ],
     requiredXp: 200,
-    image: '/assets/aistudio/photo4_cce0ef7e.png',
+    image: '/img/photo4.webp',
   },
   {
     id: 'mission-5',
@@ -77,7 +77,7 @@ export const VR_MISSIONS: VrMission[] = [
       'ატმოსფეროს კვლევა',
     ],
     requiredXp: 350,
-    image: '/assets/aistudio/photo7_d50ade2a.png',
+    image: '/img/photo7.webp',
   },
   {
     id: 'mission-6',
@@ -91,6 +91,6 @@ export const VR_MISSIONS: VrMission[] = [
       'ასტეროიდზე დაშვება',
     ],
     requiredXp: 500,
-    image: '/assets/aistudio/photo8_11e9c976.png',
+    image: '/img/photo8.webp',
   },
 ];

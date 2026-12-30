@@ -90,6 +90,7 @@ export function VrGalleryPage() {
               <SpaceImage
                 src={mission.image}
                 alt=""
+                sizes={idx === 5 ? '100vw' : '(min-width: 1024px) 600px, 95vw'}
                 className={idx === 5 ? 'aspect-video lg:aspect-[3/1] w-full rounded-[1.75rem]' : 'aspect-video w-full rounded-[1.75rem]'}
                 imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
               />
@@ -118,7 +119,7 @@ export function VrGalleryPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/75 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/80"
               onClick={() => setSelectedMission(null)}
               aria-hidden="true"
             />
@@ -129,7 +130,7 @@ export function VrGalleryPage() {
               transition={{ duration: 0.25, ease: ASTRO_EASE }}
               className="relative w-[95vw] max-w-[860px] max-h-[90vh] overflow-y-auto bg-bg border border-line rounded-[2rem] shadow-2xl"
             >
-              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-bg/95 backdrop-blur-sm">
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-8 py-5 bg-bg">
                 <div className="min-w-0">
                   <p className="text-xs text-link font-medium tabular-nums">
                     საფეხური {selectedMission.requiredXp} XP · ხელმისაწვდომი
@@ -153,6 +154,7 @@ export function VrGalleryPage() {
                 <SpaceImage
                   src={selectedMission.image}
                   alt={selectedMission.title}
+                  sizes="(min-width: 900px) 800px, 95vw"
                   className="aspect-video w-full rounded-3xl"
                 />
 

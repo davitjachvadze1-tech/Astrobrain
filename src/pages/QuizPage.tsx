@@ -82,7 +82,8 @@ export function QuizPage() {
                   <SpaceImage
                     src={topic?.image ?? ''}
                     alt=""
-                    className="w-24 sm:w-40 aspect-[4/3] rounded-2xl shrink-0"
+                    sizes="160px"
+                    className="w-24 sm:w-32 aspect-[4/3] rounded-2xl shrink-0"
                     imgClassName="group-hover:scale-[1.04] transition-transform duration-500"
                   />
                   <div className="min-w-0">

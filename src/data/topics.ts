@@ -17,34 +17,34 @@ export interface LessonTopic {
   flashcards: LessonFlashcard[];
 }
 
-export const HERO_EARTH_IMAGE = '/src/assets/images/hero_earth_sunrise_1795034259790.jpg';
-export const CATEGORY_JUPITER_IMAGE = '/src/assets/images/category_jupiter_1795034264420.jpg';
+export const HERO_EARTH_IMAGE = '/img/hero-earth-sunrise.webp';
+export const CATEGORY_JUPITER_IMAGE = '/img/category-jupiter.webp';
 export const CATEGORY_ARMSTRONG_IMAGE = '/assets/aistudio/464436main_S69-31741_full-scaled_5fb6fa21.webp';
-export const CATEGORY_TELESCOPE_IMAGE = '/src/assets/images/category_telescope_1795034265469.jpg';
+export const CATEGORY_TELESCOPE_IMAGE = '/img/category-telescope.webp';
 
 export const FUN_FACTS = [
   {
     id: 'fact-sun',
     title: 'მზეზე 1 მილიონზე მეტი დედამიწა ეტევა',
-    image: '/src/assets/images/fact_sun_1795034265379.jpg',
+    image: '/img/fact-sun.webp',
     alt: 'მზის ზედაპირის ფოტო კოსმოსიდან',
   },
   {
     id: 'fact-silence',
     title: 'კოსმოსში სრული სიჩუმეა · ხმა არ ვრცელდება',
-    image: '/src/assets/images/fact_silence_1795034264414.jpg',
+    image: '/img/fact-silence.webp',
     alt: 'ღრმა კოსმოსის სიჩუმე და ვარსკვლავები',
   },
   {
     id: 'fact-jupiter',
     title: 'მეცნიერთა ვარაუდით, იუპიტერის სიღრმეში შესაძლოა ალმასის წვიმა მოდიოდეს',
-    image: '/src/assets/images/category_jupiter_1795034264420.jpg',
+    image: '/img/category-jupiter.webp',
     alt: 'პლანეტა იუპიტერის ღრუბლოვანი ფენები',
   },
   {
     id: 'fact-venus',
     title: 'ვენერაზე დღე უფრო გრძელია, ვიდრე მისი წელიწადი',
-    image: '/src/assets/images/fact_venus_1795034264797.jpg',
+    image: '/img/fact-venus.webp',
     alt: 'პლანეტა ვენერა კოსმოსში',
   },
 ];
@@ -58,7 +58,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'შეისწავლე კოსმოსის საიდუმლოებები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_solar_system_1795034501742.jpg',
+    image: '/img/topic-solar-system.webp',
     content: [
       'მზის სისტემა შედგება მზისგან და მის გარშემო მოძრავი რვა პლანეტისგან, თითოეულს თავისი უნიკალური მახასიათებლები აქვს. მზე არის ვარსკვლავი, რომელიც ჩვენი სისტემის ცენტრში მდებარეობს და მისი მასა მთელი სისტემის 99.8%-ს შეადგენს.',
       'პლანეტები იყოფა ორ ჯგუფად: კლდოვანი პლანეტები (მერკური, ვენერა, დედამიწა, მარსი) და გიგანტური პლანეტები (იუპიტერი, სატურნი, ურანი, ნეპტუნი). თითოეულ პლანეტას აქვს საკუთარი თვისებები და ატმოსფერო.',
@@ -82,7 +82,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'აღმოაჩინე უცხო სამყაროები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/home_course_astronaut_1795097095656.jpg',
+    image: '/img/home-course-astronaut.webp',
     content: [
       'ეგზოპლანეტები არის პლანეტები, რომლებიც მზის სისტემის გარეთ მდებარეობს და სხვა ვარსკვლავების გარშემო ბრუნავს. პირველი დადასტურებული ეგზოპლანეტა 1992 წელს აღმოაჩინეს.',
       'დღემდე 5,500-ზე მეტი ეგზოპლანეტაა აღმოჩენილი. ზოგიერთი მათგანი „საცხოვრებელ ზონაში“ მდებარეობს, რაც ნიშნავს, რომ შესაბამისი ატმოსფეროს პირობებში იქ სითხის სახით წყალი შეიძლება არსებობდეს.',
@@ -106,7 +106,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'გაემგზავრე ვარსკვლავთა სამყაროში',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/home_hero_galaxy_1795097094153.jpg',
+    image: '/img/home-hero-galaxy.webp',
     content: [
       'გალაქტიკა არის ვარსკვლავების, გაზისა და მტვრის უზარმაზარი კოლექცია, რომელსაც გრავიტაცია აკავშირებს. ჩვენი გალაქტიკა, ირმის ნახტომი, დაახლოებით 200-დან 400 მილიარდამდე ვარსკვლავს შეიცავს.',
       'გალაქტიკები შეიძლება იყოს სპირალური, ელიფსური ან არარეგულარული. ანდრომედას გალაქტიკა ჩვენი უახლოესი დიდი მეზობელია და დაახლოებით 4.5 მილიარდ წელიწადში ირმის ნახტომს შეერწყმება.',
@@ -130,7 +130,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'კოსმოსის ყველაზე იდუმალი ობიექტები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/home_course_blackhole_1795097094221.jpg',
+    image: '/img/home-course-blackhole.webp',
     content: [
       'შავი ხვრელი არის სივრცის რეგიონი, სადაც გრავიტაცია იმდენად ძლიერია, რომ მისი მოვლენათა ჰორიზონტიდან სინათლეც კი ვერ გაურბის. ვარსკვლავური მასის შავი ხვრელები მასიური ვარსკვლავების კოლაფსის შედეგად წარმოიქმნება.',
       'შავი ხვრელების მასა მერყეობს რამდენიმე მზის მასიდან მილიარდობით მზის მასამდე. სუპერმასიური შავი ხვრელები დიდი გალაქტიკების ცენტრებში მდებარეობს.',
@@ -154,7 +154,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'კოსმოსის მანათობელი ობიექტები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_stars_1795034262150.jpg',
+    image: '/img/topic-stars.webp',
     content: [
       'ვარსკვლავები არის გიგანტური პლაზმური გაზის სფეროები, რომლებშიც ბირთვული სინთეზის რეაქციები მიმდინარეობს. მზე ჩვენი უახლოესი ვარსკვლავია და ტიპიური ყვითელი ჯუჯაა.',
       'ვარსკვლავები განსხვავდებიან ზომით, ტემპერატურითა და ფერით. ცისფერი ვარსკვლავები ყველაზე ცხელია, ხოლო წითელი ვარსკვლავები შედარებით გრილია. ვარსკვლავის სიცოცხლის ციკლი მის მასაზეა დამოკიდებული.',
@@ -178,7 +178,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'ადამიანის მოგზაურობა კოსმოსში',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/home_hero_station_1795097094822.jpg',
+    image: '/img/home-hero-station.webp',
     content: [
       'კოსმოსური ეპოქა დაიწყო 1957 წელს, როდესაც საბჭოთა კავშირმა გაუშვა პირველი ხელოვნური თანამგზავრი „სპუტნიკ-1“. მას შემდეგ კაცობრიობამ ასტრონომიასა და კოსმონავტიკაში უზარმაზარ წარმატებებს მიაღწია.',
       '1961 წელს იური გაგარინი გახდა პირველი ადამიანი კოსმოსში, ხოლო 1969 წელს ნილ არმსტრონგმა პირველად დადგა ფეხი მთვარეზე. დღეს საერთაშორისო კოსმოსური სადგური (ISS) მუდმივად დაკომპლექტებულია ასტრონავტებით.',
@@ -202,7 +202,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'დედამიწის ერთადერთი ბუნებრივი თანამგზავრი',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_moon_1795034261758.jpg',
+    image: '/img/topic-moon.webp',
     content: [
       'მთვარე დედამიწის ერთადერთი ბუნებრივი თანამგზავრია და კოსმოსში ჩვენთვის ყველაზე ახლო ციური სხეულია. მისი დიამეტრი დაახლოებით 3,474 კმ-ია, რაც დედამიწის დიამეტრის დაახლოებით მეოთხედია.',
       'მთვარე დედამიწიდან საშუალოდ 384,400 კმ-ის დაშორებაზეა. მას თითქმის არ აქვს ატმოსფერო, ამიტომ ცა იქ ყოველთვის შავია. მთვარის ზედაპირზე ტემპერატურა მერყეობს -173°C-დან +127°C-მდე.',
@@ -226,7 +226,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'წითელი პლანეტა და მომავალი კვლევები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_mars_1795034262343.jpg',
+    image: '/img/topic-mars.webp',
     content: [
       'მარსი მეოთხე პლანეტაა მზიდან და მას „წითელ პლანეტას“ უწოდებენ ზედაპირზე არსებული რკინის ოქსიდის გამო. მარსზე მდებარეობს მზის სისტემის უმაღლესი ვულკანური მთა, ოლიმპუს მონსი, რომლის სიმაღლე 21.9 კმ-ია.',
       'დღეს მარსის ზედაპირს NASA-ს მარსმავლები, მათ შორის Perseverance და Curiosity იკვლევენ. კოსმოსური სააგენტოები ადამიანების მარსზე გაგზავნას 2030-იან წლებში და შემდგომ პერიოდში გეგმავენ.',
@@ -250,7 +250,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'მზის სისტემის პატარა ობიექტები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_asteroids_comets_1795034262690.jpg',
+    image: '/img/topic-asteroids-comets.webp',
     content: [
       'ასტეროიდები არის კლდოვანი და მეტალური ობიექტები, რომელთა დიდი ნაწილი მარსსა და იუპიტერს შორის მდებარე ასტეროიდთა სარტყელში ბრუნავს. ისინი მზის სისტემის ფორმირების უძველესი ნარჩენებია.',
       'კომეტები კი შედგება ყინულის, მტვრისა და კლდის ნარევისგან. როცა კომეტა მზეს უახლოვდება, ყინული ორთქლდება და ქმნის ნათელ კუდს, რომელიც მილიონობით კილომეტრზე შეიძლება გაიწელოს.',
@@ -274,7 +274,7 @@ export const LESSON_TOPICS: LessonTopic[] = [
     description: 'კოსმოსის ყველაზე ლამაზი ობიექტები',
     durationLabel: '5 წთ',
     maxXp: 50,
-    image: '/src/assets/images/topic_nebulae_1795034265133.jpg',
+    image: '/img/topic-nebulae.webp',
     content: [
       'ნისლეულები არის გაზისა და კოსმოსური მტვრის უზარმაზარი ღრუბლები. ბევრი მათგანი ვარსკვლავების სამშობლოა, რადგან ახალი ვარსკვლავები სწორედ ნისლეულებში იბადება გრავიტაციული კოლაფსის შედეგად.',
       'არსებობს სხვადასხვა ტიპის ნისლეული: ემისიური ნისლეულები თავად ასხივებენ სინათლეს, რეფლექციური ნისლეულები ახლომდებარე ვარსკვლავების სინათლეს ირეკლავენ, ხოლო ბნელი ნისლეულები ფონურ სინათლეს შთანთქავენ.',

@@ -10,7 +10,7 @@ import {
 } from '../data/topics';
 import { DailyChallengeCard } from '../components/DailyChallengeCard';
 import { ASTRO_EASE, Reveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
-import { SpaceImage } from '../components/SpaceImage';
+import { SpaceImage, smallImage } from '../components/SpaceImage';
 import { VirtualSkyMap } from '../components/VirtualSkyMap';
 import { useAstro } from '../context/AstroContext';
 import { cn } from '../lib/utils';
@@ -18,7 +18,7 @@ import { cn } from '../lib/utils';
 const HERO_SLIDES = [
   {
     id: 'station',
-    image: '/src/assets/images/home_hero_station_1795097094822.jpg',
+    image: '/img/home-hero-station.webp',
     alt: 'ორბიტული კოსმოსური სადგური დედამიწის ჰორიზონტზე',
     objectPosition: 'right center',
   },
@@ -30,13 +30,13 @@ const HERO_SLIDES = [
   },
   {
     id: 'galaxy',
-    image: '/src/assets/images/home_hero_galaxy_1795097094153.jpg',
+    image: '/img/home-hero-galaxy.webp',
     alt: 'სპირალური გალაქტიკა ღრმა კოსმოსში',
     objectPosition: 'right center',
   },
   {
     id: 'blackhole',
-    image: '/src/assets/images/home_course_blackhole_1795097094221.jpg',
+    image: '/img/home-course-blackhole.webp',
     alt: 'სუპერმასიური შავი ხვრელი და გრავიტაციული აკრეციული დისკი',
     objectPosition: 'center center',
   },
@@ -47,19 +47,19 @@ const FEATURE_CARDS = [
     title: 'VR თამაში',
     description: 'შეიგრძენი კოსმოსი ვირტუალურ რეალობაში',
     to: '/vr-gallery',
-    image: '/src/assets/images/home_card_vr_1795097094735.jpg',
+    image: '/img/home-card-vr.webp',
   },
   {
     title: 'სასწავლო კურსები',
     description: 'აღმოაჩინე პლანეტები, გალაქტიკები და შავი ხვრელები',
     to: '/learn',
-    image: '/src/assets/images/topic_exoplanets_1795034503399.jpg',
+    image: '/img/topic-exoplanets.webp',
   },
   {
     title: 'კოსმოსის ცოდნა',
     description: 'შეამოწმე ცოდნა ქვიზებით და ცის რუკით',
     to: '/quiz',
-    image: '/src/assets/images/home_hero_galaxy_1795097094153.jpg',
+    image: '/img/home-hero-galaxy.webp',
   },
 ];
 
@@ -77,7 +77,7 @@ const POPULAR_COURSES = [
     objectPosition: '86% center',
     title: 'ორბიტული სადგურები',
     description: 'სპუტნიკიდან აპოლომდე და თანამედროვე კოსმოსურ მისიებამდე',
-    image: '/src/assets/images/home_hero_station_1795097094822.jpg',
+    image: '/img/home-hero-station.webp',
     duration: '5 წთ',
   },
   {
@@ -85,7 +85,7 @@ const POPULAR_COURSES = [
     objectPosition: '72% center',
     title: 'გალაქტიკების სამყარო',
     description: 'ირმის ნახტომი, სპირალური გალაქტიკები და ვარსკვლავთგროვები',
-    image: '/src/assets/images/home_hero_galaxy_1795097094153.jpg',
+    image: '/img/home-hero-galaxy.webp',
     duration: '5 წთ',
   },
   {
@@ -93,7 +93,7 @@ const POPULAR_COURSES = [
     objectPosition: '44% center',
     title: 'ეგზოპლანეტები',
     description: 'უცხო სამყაროები, შორეული მთვარეები და სიცოცხლისთვის ვარგისი ზონები',
-    image: '/src/assets/images/home_course_astronaut_1795097095656.jpg',
+    image: '/img/home-course-astronaut.webp',
     duration: '5 წთ',
   },
 ];
@@ -150,6 +150,7 @@ function PhotoCard({
         src={image}
         alt={alt}
         objectPosition={objectPosition}
+        sizes={large ? '(min-width: 1024px) 720px, 100vw' : undefined}
         className="absolute inset-0"
         imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
       />
@@ -157,17 +158,17 @@ function PhotoCard({
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-bg/95 via-bg/60 to-transparent"
       />
-      <div className={cn('absolute inset-x-0 bottom-0', large ? 'p-6 sm:p-10' : 'p-6')}>
-        <h3 className={large ? 'title-lg' : 'text-2xl leading-tight font-semibold'}>{title}</h3>
+      <div className={cn('absolute inset-x-0 bottom-0', large ? 'p-6 sm:p-8' : 'p-5')}>
+        <h3 className={large ? 'title-lg' : 'text-xl leading-tight font-semibold'}>{title}</h3>
         {text && (
-          <p className={cn('mt-2 text-ink/85', large ? 'text-lg max-w-xl' : 'text-base')}>{text}</p>
+          <p className={cn('mt-2 text-ink/85', large ? 'text-base max-w-xl' : 'text-sm')}>{text}</p>
         )}
       </div>
     </div>
   );
 }
 
-const SECTION = 'wrap pt-20 sm:pt-28 lg:pt-32';
+const SECTION = 'wrap pt-16 lg:pt-24';
 const CARD_LINK =
   'block h-full rounded-[1.75rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 
@@ -199,19 +200,22 @@ export function HomePage() {
         onMouseEnter={() => setHeroPaused(true)}
         onMouseLeave={() => setHeroPaused(false)}
       >
-        <div className="theme-dark relative min-h-[600px] lg:min-h-[min(780px,calc(100vh-6.5rem))] flex items-end overflow-hidden rounded-[2rem] bg-bg">
+        <div className="theme-dark relative min-h-[520px] lg:min-h-[min(620px,calc(100vh-9rem))] flex items-end overflow-hidden rounded-[2rem] bg-bg">
           <AnimatePresence mode="sync">
             <motion.img
               key={currentSlide.id}
               src={currentSlide.image}
               alt={currentSlide.alt}
+              srcSet={`${smallImage(currentSlide.image)} 720w, ${currentSlide.image} 1376w`}
+              sizes="100vw"
+              decoding="async"
               loading="eager"
               fetchPriority="high"
               referrerPolicy="no-referrer"
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: ASTRO_EASE }}
+              transition={{ duration: 0.6, ease: ASTRO_EASE }}
               style={{ objectPosition: currentSlide.objectPosition }}
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -227,11 +231,11 @@ export function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: ASTRO_EASE }}
             >
-              <h1 className="text-[clamp(3.25rem,9.4vw,8.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
+              <h1 className="text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
                 <span className="block">აღმოაჩინე</span>
                 <span className="block">კოსმოსი</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-ink/90">
+              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink/90">
                 AstroBrain აერთიანებს ასტრონომიის გაკვეთილებს, ინტერაქტიულ ქვიზებს, ცის რუკასა და ვირტუალური რეალობის მისიებს.
               </p>
             </motion.div>
@@ -312,7 +316,7 @@ export function HomePage() {
                   title={course.title}
                   text={`${course.description}. ${course.duration}`}
                   objectPosition={course.objectPosition}
-                  className="h-[440px]"
+                  className="h-[340px]"
                 />
               </Link>
             </StaggerItem>
@@ -326,12 +330,12 @@ export function HomePage() {
           <Link to="/solar-system" className={CARD_LINK}>
             <PhotoCard
               large
-              image="/src/assets/images/topic_exoplanets_1795034503399.jpg"
+              image="/img/topic-exoplanets.webp"
               alt=""
               title="3D მზის სისტემა"
               text="დაათვალიერე პლანეტები, სატურნის რგოლები და ასტეროიდთა სარტყელი ინტერაქტიულ 3D სივრცეში."
               objectPosition="32% center"
-              className="min-h-[420px] sm:min-h-[520px]"
+              className="min-h-[290px] sm:min-h-[420px]"
             />
           </Link>
           <DailyChallengeCard />
@@ -358,7 +362,7 @@ export function HomePage() {
                 alt=""
                 title={leadNews.title}
                 text={leadNews.summary}
-                className="min-h-[600px] lg:min-h-[560px]"
+                className="min-h-[460px]"
               />
             </Link>
           </Reveal>
@@ -392,7 +396,7 @@ export function HomePage() {
         <StaggerGrid className="swipe grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FUN_FACTS.map((fact) => (
             <StaggerItem key={fact.id}>
-              <PhotoCard image={fact.image} alt={fact.alt} title={fact.title} className="h-[360px]" />
+              <PhotoCard image={fact.image} alt={fact.alt} title={fact.title} className="h-[290px]" />
             </StaggerItem>
           ))}
         </StaggerGrid>

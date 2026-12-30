@@ -481,10 +481,8 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height);
-    renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -898,8 +896,29 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
       frameId = window.setTimeout(poll, 5);
     }
 
+    // Draw only while the scene is on screen and the tab is open
+    let onScreen = true;
+    let running = true;
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      resume();
+    });
+    visibility.observe(mount);
+    document.addEventListener('visibilitychange', resume);
+
+    function resume() {
+      if (disposed || running || !onScreen || document.hidden) return;
+      running = true;
+      clock.getDelta();
+      tick();
+    }
+
     function tick() {
       if (disposed) return;
+      if (!onScreen || document.hidden) {
+        running = false;
+        return;
+      }
       const delta = Math.min(clock.getDelta(), 0.1);
 
       // Update orbit visibility without scene rebuild
@@ -992,6 +1011,8 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObserver.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', resume);
       controls.removeEventListener('start', onControlsStart);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -1022,18 +1043,18 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
   };
 
   return (
-    <div className="theme-dark relative w-full h-[720px] lg:h-[760px] rounded-[2rem] overflow-hidden border border-line bg-bg">
+    <div className="theme-dark relative w-full h-[640px] lg:h-[660px] rounded-[2rem] overflow-hidden border border-line bg-bg">
       {/* Isolated WebGL mount container */}
       <div ref={canvasMountRef} className="w-full h-full" />
 
       {/* Minimal Top-Left Selected Celestial Telemetry (No backdrop-blur over WebGL) */}
-      <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-auto sm:w-[400px] rounded-3xl bg-panel/90 p-5 sm:p-7 space-y-4">
+      <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-auto sm:w-[340px] rounded-3xl bg-panel/90 p-5 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-medium text-link">
               {activeBody.typeLabel}
             </p>
-            <h2 className="text-3xl sm:text-4xl leading-tight font-semibold truncate">
+            <h2 className="text-2xl sm:text-3xl leading-tight font-semibold truncate">
               {activeBody.name}
             </h2>
           </div>
@@ -1087,7 +1108,7 @@ export function SolarSystem3D({ selectedBodyId, onSelectBody }: SolarSystem3DPro
         </button>
 
         {dockExpanded && (
-          <div className="pointer-events-auto w-full max-w-[1080px] rounded-3xl bg-panel/90 p-3.5 space-y-3">
+          <div className="pointer-events-auto w-full max-w-[960px] rounded-3xl bg-panel/90 p-3.5 space-y-3">
             {/* Planet Selector Strip */}
             <div className="flex items-center gap-1.5 strip overflow-x-auto">
               {SOLAR_BODIES.map((body) => {

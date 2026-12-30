@@ -85,7 +85,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 h-16 lg:h-20 bg-bg/92 backdrop-blur-lg">
+      <header className="fixed top-0 left-0 right-0 z-40 h-16 bg-bg">
         <div className="wrap h-full flex items-center justify-between gap-4">
           {/* Left: Brand */}
           <Link
@@ -253,7 +253,7 @@ export function Navbar({ onOpenSearch }: NavbarProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/70"
               onClick={() => setMobileOpen(false)}
               aria-hidden="true"
             />

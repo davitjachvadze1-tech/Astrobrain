@@ -22,7 +22,7 @@ export function BrandLogo({ size = 'sm', className }: BrandLogoProps) {
       <span
         className={cn(
           'font-bold tracking-[-0.02em] text-ink',
-          isLarge ? 'text-[26px]' : 'text-[22px]'
+          isLarge ? 'text-[24px]' : 'text-[20px]'
         )}
       >
         AstroBrain

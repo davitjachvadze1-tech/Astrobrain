@@ -343,7 +343,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
         ref={stageRef}
         className={cn(
           'theme-dark relative w-full overflow-hidden rounded-[2rem] border border-line bg-[#040714] select-none',
-          compact ? 'h-[430px] sm:h-[600px]' : 'h-[450px] sm:h-[600px] lg:h-[720px]'
+          compact ? 'h-[400px] sm:h-[500px] lg:h-[610px]' : 'h-[430px] sm:h-[520px] lg:h-[620px]'
         )}
       >
         <div className="pointer-events-none absolute top-5 left-5 right-5 z-10 flex items-center justify-between gap-2 text-xs">
@@ -381,13 +381,6 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               <stop offset="100%" stopColor="#3478F6" stopOpacity="0" />
             </linearGradient>
 
-            <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="2.6" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
 
           <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="url(#sky-dome-bg)" />
@@ -418,7 +411,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               </g>
             )}
 
-            {/* Background Field Stars with subtle ambient twinkle */}
+            {/* Background Field Stars */}
             <g>
               {BACKGROUND_STARS.map((star, idx) => (
                 <circle
@@ -428,13 +421,6 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                   r={star.r / Math.sqrt(zoom)}
                   fill={star.color}
                   opacity={star.opacity}
-                  className={
-                    idx % 7 === 0
-                      ? 'astro-twinkle-a'
-                      : idx % 11 === 0
-                      ? 'astro-twinkle-b'
-                      : undefined
-                  }
                 />
               ))}
             </g>
@@ -503,7 +489,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                     strokeWidth={1 / zoom}
                   />
 
-                  {/* Subtle rotating targeting halo around selected constellation */}
+                  {/* Dashed halo around selected constellation */}
                   {isSelected && (
                     <circle
                       cx={centerX}
@@ -513,8 +499,6 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                       stroke="rgba(96, 165, 250, 0.4)"
                       strokeWidth={1.2 / zoom}
                       strokeDasharray="6 8"
-                      style={{ transformOrigin: `${centerX}px ${centerY}px` }}
-                      className="astro-orbit-spin"
                     />
                   )}
 
@@ -558,12 +542,17 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
                             fill={isSelected ? 'rgba(52, 120, 246, 0.28)' : 'rgba(137, 87, 245, 0.25)'}
                           />
                         )}
+                        {(star.magnitude < 2.2 || isHighlighted) && (
+                          <>
+                            <circle cx={star.x} cy={star.y} r={radius * 2.1} fill={color} opacity={0.1} />
+                            <circle cx={star.x} cy={star.y} r={radius * 1.5} fill={color} opacity={0.2} />
+                          </>
+                        )}
                         <circle
                           cx={star.x}
                           cy={star.y}
                           r={radius}
                           fill={color}
-                          filter={star.magnitude < 2.2 || isHighlighted ? 'url(#star-glow)' : undefined}
                         />
                         {isSelected && star.name && (
                           <text
@@ -618,7 +607,7 @@ export function VirtualSkyMap({ compact = false }: VirtualSkyMapProps) {
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               transition={{ duration: 0.22, ease: ASTRO_EASE }}
               className={cn(
-                'hidden sm:flex flex-col absolute z-20 w-[350px] md:w-[400px] max-h-[88%] bg-card rounded-3xl overflow-hidden',
+                'hidden sm:flex flex-col absolute z-20 w-[330px] md:w-[360px] max-h-[88%] bg-card rounded-3xl overflow-hidden',
                 popupPlacement.placeTop ? 'bottom-5' : 'top-5',
                 popupPlacement.placeRight ? 'right-5' : 'left-5'
               )}

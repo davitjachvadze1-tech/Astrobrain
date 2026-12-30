@@ -34,7 +34,7 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'NASA-ს მარსმავალმა Perseverance-მა ჯეზეროს კრატერში შეისწავლა ქანები, რომლებიც მილიარდობით წლის წინ ტბისა და მდინარის დელტის არსებობაზე მიუთითებს. ეს კვლევა მეცნიერებს ეხმარება გაარკვიონ, ჰქონდა თუ არა წითელ პლანეტას წარსულში სიცოცხლისთვის ხელსაყრელი პირობები.',
     category: 'discovery',
     funFact: 'მარსზე დღესაც არსებობს წყალი ყინულის სახით პოლარულ ქუდებსა და ნიადაგის ქვედა ფენებში!',
-    image: '/src/assets/images/topic_mars_1795034262343.jpg',
+    image: '/img/topic-mars.webp',
   },
   {
     id: 'static-news-jwst',
@@ -43,7 +43,7 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'ჯეიმს უების კოსმოსურმა ტელესკოპმა დააფიქსირა უძველესი გალაქტიკები, რომელთა სინათლეც ჩვენამდე 13 მილიარდ წელზე მეტი ხნის განმავლობაში მოდიოდა. ინფრაწითელი დაკვირვებები გვიჩვენებს, როგორ ყალიბდებოდა პირველი ვარსკვლავები დიდი აფეთქების შემდეგ.',
     category: 'discovery',
     funFact: 'ჯეიმს უების ტელესკოპი დედამიწიდან დაახლოებით 1.5 მილიონ კილომეტრში, L2 წერტილთან მოძრაობს!',
-    image: '/src/assets/images/category_telescope_1795034265469.jpg',
+    image: '/img/category-telescope.webp',
   },
   {
     id: 'static-news-starship',
@@ -52,7 +52,7 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'SpaceX-ის მრავალჯერადი მძიმე სარაკეტო სისტემა Starship განაგრძობს საცდელ ფრენებს ორბიტალური ფრენებისა და მომავალი მთვარისა თუ მარსის მისიების მოსამზადებლად. ტესტების მთავარი მიზანია საფეხურების უსაფრთხო დაბრუნება და მრავალჯერადი გამოყენება.',
     category: 'mission',
     funFact: 'Starship სრულად აწყობილ მდგომარეობაში ისტორიაში ყველაზე მაღალი და მძლავრი რაკეტაა!',
-    image: '/src/assets/images/news_starship_1795034266036.jpg',
+    image: '/img/news-starship.webp',
   },
   {
     id: 'static-news-asteroid',
@@ -61,7 +61,7 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'ასტრონომები მუდმივად აკვირდებიან ახლად აღმოჩენილ ასტეროიდებსა და უჩვეულო ორბიტის მქონე მცირე ციურ სხეულებს. მსგავსი ობიექტების შესწავლა მზის სისტემის ადრეული ისტორიის გაგებაში გვეხმარება.',
     category: 'discovery',
     funFact: 'მარსსა და იუპიტერს შორის ასტეროიდთა სარტყელში მილიონობით ასტეროიდი მოძრაობს!',
-    image: '/src/assets/images/topic_asteroids_comets_1795034262690.jpg',
+    image: '/img/topic-asteroids-comets.webp',
   },
   {
     id: 'static-news-europa',
@@ -70,7 +70,7 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'NASA-ს მისია Europa Clipper მიზნად ისახავს იუპიტერის ყინულოვანი მთვარის, ევროპას შესწავლას, რომლის ყინულოვანი ქერქის ქვეშ უზარმაზარი თხევადი ოკეანე მდებარეობს. მეცნიერები მას მზის სისტემაში სიცოცხლის პოტენციური პირობების ერთ-ერთ მთავარ კანდიდატად მიიჩნევენ.',
     category: 'mission',
     funFact: 'მეცნიერთა შეფასებით, ევროპას მიწისქვეშა ოკეანეში შესაძლოა დედამიწის ყველა ოკეანეზე მეტი წყალი იყოს!',
-    image: '/src/assets/images/news_europa_1795034266391.jpg',
+    image: '/img/news-europa.webp',
   },
   {
     id: 'static-news-blackhole',
@@ -79,6 +79,6 @@ export const STATIC_SPACE_NEWS: SpaceNewsItem[] = [
       'Event Horizon Telescope-ის საერთაშორისო ქსელმა 2019 წელს გადაიღო M87 გალაქტიკის ცენტრში მდებარე სუპერმასიური შავი ხვრელის ჩრდილის პირველი რეალური გამოსახულება. ეს გალაქტიკა დედამიწიდან დაახლოებით 55 მილიონი სინათლის წლის მანძილზეა.',
     category: 'discovery',
     funFact: 'შავი ხვრელის მოვლენათა ჰორიზონტიდან სინათლეც კი ვერ გაურბის!',
-    image: '/src/assets/images/topic_black_holes_1795034260892.jpg',
+    image: '/img/topic-black-holes.webp',
   },
 ];

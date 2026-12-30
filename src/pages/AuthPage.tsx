@@ -104,7 +104,7 @@ export function AuthPage() {
     <div className="min-h-screen grid lg:grid-cols-[1.15fr_1fr] gap-2 p-2 sm:p-4">
       <div className="theme-dark relative hidden lg:flex items-end overflow-hidden rounded-[2rem] bg-bg">
         <img
-          src="/src/assets/images/home_course_astronaut_1795097095656.jpg"
+          src="/img/home-course-astronaut.webp"
           alt=""
           className="absolute inset-0 w-full h-full object-cover object-[43%_center]"
         />
@@ -180,7 +180,7 @@ export function AuthPage() {
             transition={{ duration: 0.18, ease: ASTRO_EASE }}
             className="space-y-3"
           >
-            <h1 className="text-4xl leading-tight font-semibold">
+            <h1 className="text-3xl leading-tight font-semibold">
               {mode === 'login' ? 'შედი შენს ანგარიშში' : 'შექმენი ანგარიში'}
             </h1>
             <p className="text-sm text-mute">

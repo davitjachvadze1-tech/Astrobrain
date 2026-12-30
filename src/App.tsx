@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -8,25 +8,27 @@ import { Navbar } from './components/Navbar';
 import { SearchModal } from './components/SearchModal';
 import { SpaceGuideChat } from './components/SpaceGuideChat';
 import { AstroProvider } from './context/AstroContext';
-import { AchievementsPage } from './pages/AchievementsPage';
-import { AstronautPage } from './pages/AstronautPage';
-import { AuthPage } from './pages/AuthPage';
 import { HomePage } from './pages/HomePage';
-import { LeaderboardPage } from './pages/LeaderboardPage';
-import { LearnPage } from './pages/LearnPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { QuizPage } from './pages/QuizPage';
-import { SkyMapPage } from './pages/SkyMapPage';
-import { SolarSystemPage } from './pages/SolarSystemPage';
-import { SpaceNewsPage } from './pages/SpaceNewsPage';
-import { TeacherPage } from './pages/TeacherPage';
-import { VrGalleryPage } from './pages/VrGalleryPage';
+
+// Each page loads on its own, so the first visit does not download the 3D engine.
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage').then((m) => ({ default: m.AchievementsPage })));
+const AstronautPage = lazy(() => import('./pages/AstronautPage').then((m) => ({ default: m.AstronautPage })));
+const AuthPage = lazy(() => import('./pages/AuthPage').then((m) => ({ default: m.AuthPage })));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })));
+const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const QuizPage = lazy(() => import('./pages/QuizPage').then((m) => ({ default: m.QuizPage })));
+const SkyMapPage = lazy(() => import('./pages/SkyMapPage').then((m) => ({ default: m.SkyMapPage })));
+const SolarSystemPage = lazy(() => import('./pages/SolarSystemPage').then((m) => ({ default: m.SolarSystemPage })));
+const SpaceNewsPage = lazy(() => import('./pages/SpaceNewsPage').then((m) => ({ default: m.SpaceNewsPage })));
+const TeacherPage = lazy(() => import('./pages/TeacherPage').then((m) => ({ default: m.TeacherPage })));
+const VrGalleryPage = lazy(() => import('./pages/VrGalleryPage').then((m) => ({ default: m.VrGalleryPage })));
 
 function ScrollToTop() {
   const { pathname, search } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, search]);
   return null;
 }
@@ -65,15 +67,16 @@ function AppShell() {
       <ScrollToTop />
       {!isAuthRoute && <Navbar onOpenSearch={() => setSearchOpen(true)} />}
 
-      <main className={isAuthRoute ? 'flex-1' : 'flex-1 pt-16 lg:pt-20'}>
+      <main className={isAuthRoute ? 'flex-1' : 'flex-1 pt-16'}>
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: ASTRO_EASE }}
+            transition={{ duration: 0.12, ease: ASTRO_EASE }}
           >
+            <Suspense fallback={<div className="min-h-screen" />}>
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/learn" element={<LearnPage />} />
@@ -90,6 +93,7 @@ function AppShell() {
               <Route path="/space-news" element={<SpaceNewsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
