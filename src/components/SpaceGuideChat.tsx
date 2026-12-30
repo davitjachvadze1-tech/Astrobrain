@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Brain, RotateCcw, Send, X } from 'lucide-react';
+import { RotateCcw, Send, X } from 'lucide-react';
+import { BrandMark } from './BrandLogo';
 import { cn } from '../lib/utils';
 import { ASTRO_EASE } from './MotionPrimitives';
 
@@ -185,7 +186,7 @@ export function SpaceGuideChat() {
             aria-label="გახსენი Astrobrain კოსმოსის გიდი"
             className="group relative w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-brand hover:bg-brand-dark text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
-            <Brain className="w-7 h-7" aria-hidden="true" />
+            <BrandMark mono className="w-8 h-8" />
           </motion.button>
         ) : (
           <motion.section
@@ -201,7 +202,7 @@ export function SpaceGuideChat() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-line">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-full bg-brand flex items-center justify-center shrink-0">
-                  <Brain className="w-4 h-4 text-white" aria-hidden="true" />
+                  <BrandMark mono className="w-5 h-5 text-white" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-ink leading-tight truncate">
