@@ -6,6 +6,7 @@ import { VR_MISSIONS, type VrMission } from '../data/vrMissions';
 import { ASTRO_EASE, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { PageHeader } from '../components/PageHeader';
 import { SpaceImage } from '../components/SpaceImage';
+import { VrFilm } from '../components/VrFilm';
 
 export function VrGalleryPage() {
   const { recordVrAttempt } = useAstro();
@@ -41,13 +42,15 @@ export function VrGalleryPage() {
   };
 
   return (
-    <div className="wrap pt-10 sm:pt-14 space-y-8">
+    <div className="wrap pt-10 sm:pt-14 space-y-12">
       <PageHeader
         title="VR პროტოტიპის გალერია"
         description="აირჩიე მისია და დაიწყე კოსმოსური თავგადასავალი"
       >
         <p className="font-semibold text-mute tabular-nums">{VR_MISSIONS.length} ხელმისაწვდომი მისია</p>
       </PageHeader>
+
+      <VrFilm />
 
       <AnimatePresence>
         {testModeNotice && (
