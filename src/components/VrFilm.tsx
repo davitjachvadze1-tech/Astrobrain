@@ -35,7 +35,7 @@ export function VrFilm() {
             aria-label="VR ვიდეოს ჩართვა ხმით"
             className="absolute inset-0 w-full h-full flex items-center justify-center cursor-pointer group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand rounded-[2rem]"
           >
-            <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-brand group-hover:bg-brand-dark text-white inline-flex items-center justify-center transition-colors">
+            <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#ffffff] text-[#3478F6] shadow-xl inline-flex items-center justify-center transition-transform group-hover:scale-105">
               <Play className="w-9 h-9 sm:w-11 sm:h-11 ml-1 fill-current" aria-hidden="true" />
             </span>
           </button>
@@ -46,7 +46,7 @@ export function VrFilm() {
           იმოგზაურე ასტროსთან ერთად
         </h2>
         <p className="text-base text-mute leading-relaxed">
-          ასტრო შენი კოსმოსური გიდია. ის მარსზე, მომავლის ბაზაზე და შორეულ პლანეტებზე წაგიყვანს, ბოლოს კი ერთ კითხვას დაგისვამს.
+          გაიკეთე VR სათვალე და ასტრო მარსზე, მთვარეზე, სატურნის რგოლებთან და შორეულ პლანეტებზე წაგიყვანს. ბოლოს ერთ კითხვას დაგისვამს.
         </p>
         <p className="text-sm font-semibold">ჩართე ხმა და გახსენი სრულ ეკრანზე</p>
       </div>
